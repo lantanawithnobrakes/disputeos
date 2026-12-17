@@ -1,0 +1,149 @@
+{
+  "snapshot_at": "2026-11-11T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-003",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "My jacket was never delivered and I have not got my money back.",
+    "transaction_id": "TXN-4688A",
+    "disputed_amount_minor": 13400,
+    "currency": "USD",
+    "opened_at": "2026-11-09T13:30:00Z",
+    "response_due_at": "2026-11-25T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "order_id": "ORD-4688",
+      "customer_token": "CUST-2240",
+      "item_summary": "1 x insulated winter jacket, size M",
+      "amount_minor": 13400,
+      "currency": "USD",
+      "ordered_at": "2026-10-20T20:01:15Z",
+      "promised_delivery_by": "2026-10-28T23:59:59Z",
+      "delivery_address_token": "ADDR-R55",
+      "source_id": "EVD-4688-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "PEV-4688-1",
+      "transaction_id": "TXN-4688A",
+      "order_id": "ORD-4688",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 13400,
+      "currency": "USD",
+      "occurred_at": "2026-10-20T20:01:28Z",
+      "related_event_id": null,
+      "source_id": "EVD-4688-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "PEV-4688-2",
+      "transaction_id": "TXN-4688A",
+      "order_id": "ORD-4688",
+      "event_type": "CAPTURE",
+      "amount_minor": 13400,
+      "currency": "USD",
+      "occurred_at": "2026-10-21T10:00:00Z",
+      "related_event_id": "PEV-4688-1",
+      "source_id": "EVD-4688-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "PEV-4688-3",
+      "transaction_id": "TXN-4688A",
+      "order_id": "ORD-4688",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 13400,
+      "currency": "USD",
+      "occurred_at": "2026-10-22T02:15:00Z",
+      "related_event_id": "PEV-4688-2",
+      "source_id": "EVD-4688-2"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "SEV-4688-1",
+      "shipment_id": "SHP-4688",
+      "order_id": "ORD-4688",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-10-21T09:20:00Z",
+      "address_token": "ADDR-R55",
+      "source_id": "EVD-4688-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "SEV-4688-2",
+      "shipment_id": "SHP-4688",
+      "order_id": "ORD-4688",
+      "event_type": "DELIVERY_ATTEMPTED",
+      "occurred_at": "2026-10-27T16:48:30Z",
+      "address_token": "ADDR-R55",
+      "source_id": "EVD-4688-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "event_id": "SEV-4688-3",
+      "shipment_id": "SHP-4688",
+      "order_id": "ORD-4688",
+      "event_type": "RETURNED_TO_SENDER",
+      "occurred_at": "2026-11-04T13:05:00Z",
+      "address_token": null,
+      "source_id": "EVD-4688-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "evidence_id": "EVD-4688-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "b01cb4e61448b3cba7ce17e8cd0608e316cc532baea4c8a74259cb73fae4552e",
+      "created_at": "2026-10-20T20:02:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "evidence_id": "EVD-4688-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "31b02bf13e141b43152d933d04c1022b162ccb926c2c9fb738c4f8a7c93e1683",
+      "created_at": "2026-11-11T08:15:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "evidence_id": "EVD-4688-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/carrier_tracking.md",
+      "sha256": "8e1c4a11de2297760e7c1aa2e28942b9c73933c91a2e3bad89e4e8fe2d0227fb",
+      "created_at": "2026-11-10T11:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-003",
+      "evidence_id": "EVD-4688-4",
+      "document_type": "WAREHOUSE_RECORD",
+      "title": "Warehouse receiving note",
+      "locator": "documents/warehouse_note.md",
+      "sha256": "e8e9ee8b1240cfb869f5cfceedf59f82f6cbbdee1f4e864fcd5ecb0928bf3e56",
+      "created_at": "2026-11-10T16:25:00Z"
+    }
+  ]
+}

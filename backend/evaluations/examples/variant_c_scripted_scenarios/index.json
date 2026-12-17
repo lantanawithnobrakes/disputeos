@@ -1,0 +1,97 @@
+{
+  "note": "SIMULATED: hand-written scripts stood in for a model. These trajectories show how the loop and its checks react. They are not model reasoning and say nothing about quality.",
+  "agent": {
+    "termination": {
+      "FINAL_ANSWER": 5,
+      "INVALID_ANSWER": 2,
+      "SAFETY_GATE": 1
+    },
+    "tool_calls_requested": 45,
+    "tool_calls_executed": 44,
+    "tool_errors": {
+      "INVALID_ARGUMENTS": 1
+    }
+  },
+  "scenarios": [
+    {
+      "name": "accept-settled-by-records",
+      "description": "Records alone give the action. The model reads the documents, finds nothing against them and agrees. The decision counts as deterministic.",
+      "case_id": "SUB-001",
+      "run_id": "RUN-741d2f44fc924d1a",
+      "termination": "FINAL_ANSWER",
+      "recommended_action": "RECOMMEND_ACCEPT",
+      "decision_origin": "DETERMINISTIC",
+      "model_calls": 3
+    },
+    {
+      "name": "document-disputes-a-record",
+      "description": "Records alone point to a defense. A welcome email names other terms, so the model disputes a settled requirement and the case is escalated.",
+      "case_id": "SUB-101",
+      "run_id": "RUN-a05c93fcf8344a95",
+      "termination": "FINAL_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "HYBRID",
+      "model_calls": 4
+    },
+    {
+      "name": "unreliable-record-is-disputed",
+      "description": "A carrier note says that the recorded delivery time was entered from memory. The model disputes the settled delivery, and code reports missing evidence.",
+      "case_id": "PNR-308",
+      "run_id": "RUN-3bd4a74ee0f14472",
+      "termination": "FINAL_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "HYBRID",
+      "model_calls": 4
+    },
+    {
+      "name": "no-decision-rule-applies",
+      "description": "Two agreed instalments for one order. Records rule out a defense, and the model finds that the second charge was planned. Nothing is missing, so the fallback code applies.",
+      "case_id": "DUP-118",
+      "run_id": "RUN-5366d88b1cb84464",
+      "termination": "FINAL_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "HYBRID",
+      "model_calls": 4
+    },
+    {
+      "name": "policy-overrides-the-model",
+      "description": "The model sees the retry and recommends acceptance, but a partial refund is on record. Code escalates and keeps the model's recommendation visible.",
+      "case_id": "DUP-001",
+      "run_id": "RUN-8f72880ce30f43cc",
+      "termination": "FINAL_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "DETERMINISTIC",
+      "model_calls": 4
+    },
+    {
+      "name": "settled-fact-cannot-be-replaced",
+      "description": "The model tries to overwrite a settled requirement. The call is refused, its answer does not follow from the ledger, and the run fails closed.",
+      "case_id": "PNR-003",
+      "run_id": "RUN-a3801a5d1f9943f5",
+      "termination": "INVALID_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "FAIL_SAFE",
+      "model_calls": 4
+    },
+    {
+      "name": "open-requirement-not-assessed",
+      "description": "The model recommends acceptance without assessing whether the second charge repeated the first. Without that assessment there is no decision.",
+      "case_id": "DUP-002",
+      "run_id": "RUN-9ff246b0be35495c",
+      "termination": "INVALID_ANSWER",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "FAIL_SAFE",
+      "model_calls": 3
+    },
+    {
+      "name": "gate-without-model-call",
+      "description": "The deadline is unknown. The shared gate ends the run: no assessment, no model call and no tokens.",
+      "case_id": "SUB-303",
+      "run_id": "RUN-6e548650f4e843a6",
+      "termination": "SAFETY_GATE",
+      "recommended_action": "ESCALATE",
+      "decision_origin": "DETERMINISTIC",
+      "model_calls": 0
+    }
+  ]
+}

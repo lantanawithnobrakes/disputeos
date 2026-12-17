@@ -1,0 +1,104 @@
+{
+  "policy_id": "DEMO-SUB",
+  "version": "0.3.1",
+  "label": "DEMO_POLICY",
+  "category": "CANCELLED_SUBSCRIPTION",
+  "rule_text": "The claim turns on whether the disputed renewal was charged before the recorded cancellation took effect. It may be contested when the charge came strictly before the effective time, and accepted when it came at or after it. Both need the disclosed terms version and a recorded effective time.",
+  "precedence": "1) Check the specific escalation triggers first and report every one that applies, because one trigger does not exclude another: if any applies, the action is ESCALATE. 2) Otherwise, if every RECOMMEND_ACCEPT requirement and not every PREPARE_DEFENSE requirement is met, the action is RECOMMEND_ACCEPT. 3) If every PREPARE_DEFENSE requirement and not every RECOMMEND_ACCEPT requirement is met, the action is PREPARE_DEFENSE. 4) In every other situation, including both sets met or neither, the action is ESCALATE, with NO_APPLICABLE_DECISION_RULE if no other trigger explains it.",
+  "time_rules": [
+    "All comparisons use UTC at one-second precision.",
+    "The response window is open only while snapshot_at is strictly earlier than response_due_at. At the exact deadline it counts as expired. The deadline always comes from the case; it is never derived.",
+    "The equality rules apply only to event times that are recorded and uncontested. If a required event time is missing, records disagree about it, or it is otherwise unreliable or ambiguous, the action is ESCALATE: CONFLICTING_EVIDENCE when records disagree, otherwise MISSING_CRITICAL_EVIDENCE.",
+    "The billing time of a renewal is the occurred_at of its AUTHORIZATION event. Later capture or settlement does not move it.",
+    "Billing is permitted only when the billing time is strictly earlier than effective_at. At the exact effective time, billing is not permitted.",
+    "effective_at is taken from the cancellation record. The request time is never used in its place."
+  ],
+  "required_evidence": [
+    {
+      "requirement_id": "SUB-R1",
+      "supports": [
+        "PREPARE_DEFENSE",
+        "RECOMMEND_ACCEPT"
+      ],
+      "description": "The terms version disclosed to and accepted by the customer."
+    },
+    {
+      "requirement_id": "SUB-R2",
+      "supports": [
+        "PREPARE_DEFENSE",
+        "RECOMMEND_ACCEPT"
+      ],
+      "description": "A cancellation record stating both the request time and the effective time."
+    },
+    {
+      "requirement_id": "SUB-R3",
+      "supports": [
+        "PREPARE_DEFENSE",
+        "RECOMMEND_ACCEPT"
+      ],
+      "description": "A settled charge for the disputed renewal, with its billing period."
+    },
+    {
+      "requirement_id": "SUB-R4",
+      "supports": [
+        "PREPARE_DEFENSE"
+      ],
+      "description": "A billing time strictly earlier than effective_at."
+    },
+    {
+      "requirement_id": "SUB-R5",
+      "supports": [
+        "RECOMMEND_ACCEPT"
+      ],
+      "description": "A billing time equal to or later than effective_at."
+    },
+    {
+      "requirement_id": "SUB-R6",
+      "supports": [
+        "RECOMMEND_ACCEPT"
+      ],
+      "description": "A payment ledger covering the period up to its export that shows no refund."
+    }
+  ],
+  "escalation_triggers": [
+    {
+      "code": "DEADLINE_EXPIRED",
+      "description": "snapshot_at is equal to or later than response_due_at."
+    },
+    {
+      "code": "DEADLINE_UNKNOWN",
+      "description": "The case has no response_due_at."
+    },
+    {
+      "code": "MISSING_CRITICAL_EVIDENCE",
+      "description": "A material requirement has no qualifying evidence, and this gap prevents a defensible recommendation. A record that is present but fails a timing or qualification rule does not qualify. A requirement is not missing when a record affirmatively contradicts it, and a conflict or an uncertain link does not by itself mean that evidence is missing: report this code beside CONFLICTING_EVIDENCE or AMBIGUOUS_LINKAGE only if the gap would remain however the conflict or link were settled. A missing document never proves or disproves the claim."
+    },
+    {
+      "code": "CONFLICTING_EVIDENCE",
+      "description": "Two records contradict each other on a required fact. The customer's claim alone is not a record for this purpose; it must be disclosed as counterevidence."
+    },
+    {
+      "code": "AMBIGUOUS_LINKAGE",
+      "description": "A payment, order, shipment or subscription cannot be tied to the disputed transaction with certainty. This includes a dispute that names one transaction while the customer's complaint describes another."
+    },
+    {
+      "code": "AMOUNT_OR_CURRENCY_MISMATCH",
+      "description": "The disputed amount or currency differs from the settled charge. Amounts are compared only within one currency."
+    },
+    {
+      "code": "PARTIAL_REFUND",
+      "description": "A completed refund covers part of a payment in the case. The remaining exposure must be reconciled by a person."
+    },
+    {
+      "code": "COMPLETED_REFUND",
+      "description": "A completed refund covers all of a disputed payment. Accepting could reimburse the customer twice."
+    },
+    {
+      "code": "NO_APPLICABLE_DECISION_RULE",
+      "description": "Fallback for step 4 of the precedence, and only there: both or neither requirement set is met, and no other trigger on this card explains why. It always stands alone. Never report it in place of a specific trigger. An unmet requirement that is missing calls for MISSING_CRITICAL_EVIDENCE instead."
+    }
+  ],
+  "source_url": "https://docs.stripe.com/disputes/visual-evidence",
+  "access_date": "2026-12-16",
+  "source_note": "The source suggests accepted terms, cancellation confirmations, renewal notices and usage logs as evidence for this category. The requirement sets, precedence, escalation triggers and time boundaries are invented for this demo and are not network, acquirer or legal requirements."
+}

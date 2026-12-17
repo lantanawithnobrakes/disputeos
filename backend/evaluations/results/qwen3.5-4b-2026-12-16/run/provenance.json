@@ -1,0 +1,94 @@
+{
+  "collected_at": "2026-12-16T18:08:23+00:00",
+  "platform": "Google Colab, temporary runtime",
+  "hardware": {
+    "gpu": {
+      "name": "Tesla T4",
+      "driver_version": "580.82.07",
+      "memory.total": "15360",
+      "memory.free": "14913",
+      "compute_cap": "7.5"
+    },
+    "ram_gb": 12.7,
+    "free_disk_gb": 120.8,
+    "cpus": 2,
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "ollama": {
+    "version": "0.40.22",
+    "archive_sha256": "6145ff43ff5238ad5ff4ddec271f45ab87e6f068dd6be8c288b95417e78c4bc2",
+    "server_env": {
+      "OLLAMA_HOST": "127.0.0.1:11434",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1",
+      "OLLAMA_MODELS": "/content/ollama-models"
+    }
+  },
+  "package_sha256": "ba84665bdf596472d8ded7b6118f9208a29326d787abeeb186593a72da18d48d",
+  "differences_from_the_prepared_setup": [
+    "Linux with an NVIDIA GPU, not the macOS setup the configuration was first written for.",
+    "The configuration file, model, digest, prompts and limits are unchanged.",
+    "The package holds three pilot cases only, so dataset_sha256 differs from the full repository.",
+    "Label and benchmark code are left out, so code_sha256 differs from the full repository.",
+    "The server environment above was set by this notebook."
+  ],
+  "installed_models": [
+    {
+      "name": "qwen3.5:4b-q4_K_M",
+      "model": "qwen3.5:4b-q4_K_M",
+      "modified_at": "2026-12-16T18:02:44.735041083Z",
+      "size": 3324173934,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    }
+  ],
+  "loaded_models": [
+    {
+      "name": "qwen3.5:4b-q4_K_M",
+      "model": "qwen3.5:4b-q4_K_M",
+      "size": 3650124512,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-12-16T18:23:19.880868109Z",
+      "size_vram": 3650124512,
+      "context_length": 16384,
+      "runner": "llamacpp"
+    }
+  ],
+  "python_packages": [
+    "annotated_types-0.8.0",
+    "pydantic-2.14.4",
+    "pydantic_core-2.50.5",
+    "typing_extensions-4.16.0",
+    "typing_inspection-0.4.5"
+  ]
+}

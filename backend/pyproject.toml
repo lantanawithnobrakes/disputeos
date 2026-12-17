@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disputeos"
+version = "0.6.0"
+description = "Human-supervised dispute decision support prototype on synthetic data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic==2.14.4"]
+
+[project.optional-dependencies]
+# Only for runs with a real model. Nothing uses it by default.
+anthropic = ["anthropic==2.21.0"]
+# Only for sending traces to a local Phoenix. Writing them to a file needs nothing.
+phoenix = ["opentelemetry-proto==1.46.1"]
+dev = ["pytest==9.2.0", "disputeos[anthropic,phoenix]"]
+
+[project.scripts]
+disputeos = "disputeos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+disputeos = ["policies/*.json", "prompts/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"

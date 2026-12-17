@@ -1,0 +1,6094 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "disputeos"
+      }
+     },
+     {
+      "key": "openinference.project.name",
+      "value": {
+       "stringValue": "disputeos-simulated"
+      }
+     },
+     {
+      "key": "disputeos.execution_origin",
+      "value": {
+       "stringValue": "SIMULATED"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "disputeos",
+      "version": "0.6.0"
+     },
+     "spans": [
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "981292a60b984ea3",
+       "name": "variant C: SUB-001",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286006000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "SUB-001"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [], \"recommended_action\": \"RECOMMEND_ACCEPT\", \"validation_status\": \"PASSED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-741d2f44fc924d1a"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "VALIDATED_OUTPUT"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "FINAL_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "7ec1873bb8a0d104ac8c7a31ceca95c4d93405bf9d8440a03e520c6205de85a6"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "5ec7d28bbfa44fef",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R1\", \"source_ids\": [\"BEV-6012-1\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R2\", \"source_ids\": [\"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R3\", \"source_ids\": [\"PEV-6012-3\", \"BEV-6012-3\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"SUB-R4\", \"source_ids\": [\"PEV-6012-1\", \"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R5\", \"source_ids\": [\"PEV-6012-1\", \"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R6\", \"source_ids\": [\"EVD-6012-2\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "981292a60b984ea3"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "9221b1cd805441d9",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004002000",
+       "endTimeUnixNano": "1797440286004002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "981292a60b984ea3"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "dd48c123cd9a4903",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004003000",
+       "endTimeUnixNano": "1797440286004003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"SUB-001\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "79eb568285c7f6d5bbe9bf12085f05d0756d384fa449bd25f9f7cf8e4e6d3398"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "9221b1cd805441d9"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "311163af52b74f4e",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004004000",
+       "endTimeUnixNano": "1797440286004004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-SUB\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "337c01bd09120615d3fd30711e609041235cefeb888ab778dec1e846e9c5a2f4"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "9221b1cd805441d9"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "8867886ca1f34db6",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "981292a60b984ea3"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "838556488e4449b0",
+       "name": "get_payment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_payment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PEV-6012-1\", \"PEV-6012-2\", \"PEV-6012-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "551cf18ea8bb0644d0c39dd97d5fbdc8699b8157e61650ff75518c0f4dcbd27f"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "8867886ca1f34db6"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "1f82777e6bb646df",
+       "name": "get_subscription_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_subscription_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"BEV-6012-1\", \"BEV-6012-2\", \"BEV-6012-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "c3bd7af9b8f66054d41d1d86fef00cf1176269ee7d8e0fd684fd9597f21795da"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "8867886ca1f34db6"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "eff387a185f945ba",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-6012-1\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-6012-1\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "996cd13790b385361aac154a6260d3967fd7b6e99fc82a1a47d65a0e817c85ca"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "8867886ca1f34db6"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "72559ffbb81c4f16",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-4"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-6012-2\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-6012-2\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "576603a64382d92dbc5649e3ecc938e320f11bb9d70aaffdcac7fb50cba20acc"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "8867886ca1f34db6"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "a0eb24a0698e4724",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286004010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-5"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-6012-4\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-6012-4\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "439cc2a121b2798e5f54722fbef789ad00050a6c7238e795ebd5dd97028e367d"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "8867886ca1f34db6"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "191ebb030c5b45aa",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004011000",
+       "endTimeUnixNano": "1797440286004011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "981292a60b984ea3"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "3c5793c922ea4afb",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004012000",
+       "endTimeUnixNano": "1797440286006012000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "191ebb030c5b45aa"
+      },
+      {
+       "traceId": "d9908cd62912460b9c32dec75a77b7e4",
+       "spanId": "65205fa8366f4108",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286006013000",
+       "endTimeUnixNano": "1797440286006013000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R1\", \"source_ids\": [\"BEV-6012-1\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R2\", \"source_ids\": [\"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R3\", \"source_ids\": [\"PEV-6012-3\", \"BEV-6012-3\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"SUB-R4\", \"source_ids\": [\"PEV-6012-1\", \"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R5\", \"source_ids\": [\"PEV-6012-1\", \"BEV-6012-2\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R6\", \"source_ids\": [\"EVD-6012-2\"]}], \"model_action\": \"RECOMMEND_ACCEPT\", \"triggers\": [], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "RECOMMEND_ACCEPT"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "191ebb030c5b45aa"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "96e94d62f1ba4b33",
+       "name": "variant C: SUB-101",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286006000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "SUB-101"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"CONFLICTING_EVIDENCE\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"PASSED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-a05c93fcf8344a95"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "VALIDATED_OUTPUT"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "FINAL_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "ae4f095f0448793a6f39692d4fdd781e43ca6065acd229e7dd534775ff2f2f0e"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "fa9767d1e08449ab",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R1\", \"source_ids\": [\"BEV-8851-1\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R2\", \"source_ids\": [\"BEV-8851-2\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R3\", \"source_ids\": [\"PEV-8851-3\", \"BEV-8851-3\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R4\", \"source_ids\": [\"PEV-8851-1\", \"BEV-8851-2\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"SUB-R5\", \"source_ids\": [\"PEV-8851-1\", \"BEV-8851-2\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"SUB-R6\", \"source_ids\": [\"EVD-8851-1\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "96e94d62f1ba4b33"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "93f1a5cb36544152",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003002000",
+       "endTimeUnixNano": "1797440286003002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "96e94d62f1ba4b33"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "a8d252ccee854c47",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003003000",
+       "endTimeUnixNano": "1797440286003003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"SUB-101\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "f259857bab4c252d839f848e3ce2cb3ba5dabb1b6781b7beb16ba14fcfc41636"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "93f1a5cb36544152"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "09c186e40c1e4b86",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003004000",
+       "endTimeUnixNano": "1797440286003004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-SUB\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "337c01bd09120615d3fd30711e609041235cefeb888ab778dec1e846e9c5a2f4"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "93f1a5cb36544152"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "c0824015f2b54373",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "96e94d62f1ba4b33"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "3dd5a4587bf14693",
+       "name": "get_payment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_payment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PEV-8851-1\", \"PEV-8851-2\", \"PEV-8851-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "ec8f354cdd38b776ce75e948acd53f1746577f176c57f519e23f4f6f6b1a98b0"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "c0824015f2b54373"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "97b1e8e4526c4252",
+       "name": "get_subscription_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_subscription_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"BEV-8851-1\", \"BEV-8851-2\", \"BEV-8851-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "e2adc3b7d560eaa572ceed85324814aa91c9c2b1eb3e506d60c9217554c0f733"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "c0824015f2b54373"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "be0d998c72bb43ee",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-8851-2\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-8851-2\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "991895867ef3eae471124c1cdc582b62e733134c815b03f2a6df7ff8c0dbbd9f"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "c0824015f2b54373"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "b218de8f73cd4bce",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-4"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-8851-3\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-8851-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "c8790863ad57b44763fdfec22c9b04b5bb1d3ad64534a444b43a83332cb20235"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "c0824015f2b54373"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "a6b50ec26099412e",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286004010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-5"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-8851-4\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-8851-4\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "6b44d75387904eddf840ba15c9a220c63255bd65ab68e6fb83f470ac0c56ccf7"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "c0824015f2b54373"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "e8be210516944183",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004011000",
+       "endTimeUnixNano": "1797440286004011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "96e94d62f1ba4b33"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "61d2f40bf9374576",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004012000",
+       "endTimeUnixNano": "1797440286004012000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"SUB-R1\", \"status\": \"AMBIGUOUS\", \"evidence_refs\": [{\"source_id\": \"BEV-8851-1\", \"field\": \"terms_version\"}, {\"source_id\": \"EVD-8851-4\", \"lines\": \"L7\", \"quote\": \"You have accepted term..."
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"SUB-R1\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "3665188ca41ed4236176dfb3366d6ce1cf4be3606d3a969c79b7bc673592352e"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e8be210516944183"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "cf0157f94abc4b6c",
+       "name": "assessment by LLM",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004013000",
+       "endTimeUnixNano": "1797440286004013000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"AMBIGUOUS\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R1\", \"source_ids\": [\"BEV-8851-1\", \"EVD-8851-4\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e8be210516944183"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "339b0ee6a99149cf",
+       "name": "model call, turn 4",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004014000",
+       "endTimeUnixNano": "1797440286004014000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "96e94d62f1ba4b33"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "26797442f42e4646",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004015000",
+       "endTimeUnixNano": "1797440286006015000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "339b0ee6a99149cf"
+      },
+      {
+       "traceId": "d80c77d2dec14af8b87b0fe3786754db",
+       "spanId": "fd737d0c7c084424",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286006016000",
+       "endTimeUnixNano": "1797440286006016000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"AMBIGUOUS\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R1\", \"source_ids\": [\"BEV-8851-1\", \"EVD-8851-4\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R2\", \"source_ids\": [\"BEV-8851-2\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R3\", \"source_ids\": [\"PEV-8851-3\", \"BEV-8851-3\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R4\", \"source_ids\": [\"PEV-8851-1\", \"BEV-8851-2\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"SUB-R5\", \"source_ids\": [\"PEV-8851-1\", \"BEV-8851-2\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"SUB-R6\", \"source_ids\": [\"EVD-8851-1\"]}], \"model_action\": \"ESCALATE\", \"triggers\": [{\"code\": \"CONFLICTING_EVIDENCE\", \"origin\": \"LLM\"}, {\"code\": \"CONFLICTING_EVIDENCE\", \"origin\": \"LLM\"}], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "ESCALATE"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "339b0ee6a99149cf"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "e03219da3a094294",
+       "name": "variant C: PNR-308",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286007000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "PNR-308"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"MISSING_CRITICAL_EVIDENCE\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"PASSED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-3bd4a74ee0f14472"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "VALIDATED_OUTPUT"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "FINAL_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "63032da89de1a327a6c42b11e2c51efd2e88be6895d69ebb30851dc023bee46e"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "176002cb36b74b01",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R1\", \"source_ids\": [\"PEV-9289-3\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R2\", \"source_ids\": [\"ORD-9289\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R3\", \"source_ids\": [\"ORD-9289\", \"SEV-9289-3\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"PNR-R4\", \"source_ids\": []}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"PNR-R5\", \"source_ids\": [\"SEV-9289-3\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R6\", \"source_ids\": [\"EVD-9289-1\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e03219da3a094294"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "d43964af7c714f83",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003002000",
+       "endTimeUnixNano": "1797440286003002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e03219da3a094294"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "b5641fc406184a39",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003003000",
+       "endTimeUnixNano": "1797440286003003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PNR-308\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "1a6dad0c031a732645b5a6d9048121df80ba4ebf9b0204db18365ad2879113a0"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "d43964af7c714f83"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "89024ca83703426b",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003004000",
+       "endTimeUnixNano": "1797440286003004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-PNR\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "a01a5258b44137a0935779d1829dd4d16a8b8baf4c0d95ebcd82f410bcfb4908"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "d43964af7c714f83"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "2f0ee8dfecc14ce8",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e03219da3a094294"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "78836ea4628d4a63",
+       "name": "get_shipment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_shipment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"SEV-9289-1\", \"SEV-9289-2\", \"SEV-9289-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "18aa4bf1bafa50a278f8a1c74983f7b531a4dfd88476e46ef4a4243e505abd66"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2f0ee8dfecc14ce8"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "cefedb924517430b",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-9289-3\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-9289-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "eaf49054903d97961d30a1df4df0fff4e6c73ab9d64c1452143369dd480dac6b"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2f0ee8dfecc14ce8"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "2682d245152b4e5e",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-9289-4\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-9289-4\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "9573f4c31467c5b3d5400f35688630eec6baf9a742b1f3951de0d146bb32cd98"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2f0ee8dfecc14ce8"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "32841a6b233f4a5a",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-4"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-9289-5\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-9289-5\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "a92be2d39518b3923b2392da47a118702bbd05801291bcddec45db8739ac0ab8"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2f0ee8dfecc14ce8"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "2a09554e41dd4aa1",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286004010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e03219da3a094294"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "e67adc58169a4617",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004011000",
+       "endTimeUnixNano": "1797440286004011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"PNR-R3\", \"status\": \"MISSING\", \"evidence_refs\": [{\"source_id\": \"EVD-9289-4\", \"lines\": \"L6\", \"quote\": \"was entered later from memory\"}], \"explanation\": \"The recorded delivery time is..."
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PNR-R3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "79a2917b3d6f8fdb96d13e393c020d9817c8333533a253257c9e67437de122a5"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2a09554e41dd4aa1"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "7cbcf5745d3840b6",
+       "name": "assessment by LLM",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004012000",
+       "endTimeUnixNano": "1797440286004012000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"MISSING\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R3\", \"source_ids\": [\"EVD-9289-4\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2a09554e41dd4aa1"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "01bf0edb5f0c4645",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004013000",
+       "endTimeUnixNano": "1797440286004013000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"PNR-R4\", \"status\": \"SATISFIED\", \"evidence_refs\": [{\"source_id\": \"EVD-9289-5\", \"lines\": \"L5\", \"quote\": \"The heater is here now\"}], \"explanation\": \"The customer says that the heater ..."
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PNR-R4\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "faa757bf5bad75584032d2b7df01ee76e849bc4449d0100a2f5b5d6572cec63c"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2a09554e41dd4aa1"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "70d92b4761004e93",
+       "name": "assessment by LLM",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004014000",
+       "endTimeUnixNano": "1797440286004014000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"PNR-R4\", \"source_ids\": [\"EVD-9289-5\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "2a09554e41dd4aa1"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "70eb7c209e1d4ba4",
+       "name": "model call, turn 4",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004015000",
+       "endTimeUnixNano": "1797440286004015000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e03219da3a094294"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "3c5a4cf5f0e04e26",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004016000",
+       "endTimeUnixNano": "1797440286007016000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "70eb7c209e1d4ba4"
+      },
+      {
+       "traceId": "c076d1f742f244e7acdb8792c3b3f466",
+       "spanId": "3e6f055f12c3493f",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286007017000",
+       "endTimeUnixNano": "1797440286007017000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R1\", \"source_ids\": [\"PEV-9289-3\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R2\", \"source_ids\": [\"ORD-9289\"]}, {\"after\": \"MISSING\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R3\", \"source_ids\": [\"EVD-9289-4\"]}, {\"after\": \"SATISFIED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"PNR-R4\", \"source_ids\": [\"EVD-9289-5\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"PNR-R5\", \"source_ids\": [\"SEV-9289-3\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R6\", \"source_ids\": [\"EVD-9289-1\"]}], \"model_action\": \"ESCALATE\", \"triggers\": [{\"code\": \"MISSING_CRITICAL_EVIDENCE\", \"origin\": \"LLM\"}], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "ESCALATE"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "70eb7c209e1d4ba4"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "512cae7930d94770",
+       "name": "variant C: DUP-118",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286006000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "DUP-118"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"NO_APPLICABLE_DECISION_RULE\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"PASSED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-5366d88b1cb84464"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "VALIDATED_OUTPUT"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "FINAL_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "60dd7fe8a6e029068af93d06f57c0656ef74c4af6c94eabae36aaa55c1954a6c"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "9944b14559544812",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R1\", \"source_ids\": [\"PEV-8233-3\", \"PEV-8233-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"DUP-R2\", \"source_ids\": [\"PEV-8233-1\", \"PEV-8233-4\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R3\", \"source_ids\": []}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R5\", \"source_ids\": [\"PEV-8233-1\", \"PEV-8233-4\", \"PEV-8233-3\", \"PEV-8233-6\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R6\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R7\", \"source_ids\": [\"EVD-8233-1\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "512cae7930d94770"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "a32bdee4bdb54d5b",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003002000",
+       "endTimeUnixNano": "1797440286003002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "512cae7930d94770"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "10eca428156e41a6",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003003000",
+       "endTimeUnixNano": "1797440286003003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DUP-118\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "1d663137c6dd983b2040452d56751b7406ebee56075c0f05be262bf5f038ffbe"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a32bdee4bdb54d5b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "9110e8dda2bc4a35",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003004000",
+       "endTimeUnixNano": "1797440286003004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-DUP\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "24a8da349abe9b102cece7d566a7044a637d560b1e4881300a990426086ce835"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a32bdee4bdb54d5b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "89c9640828c5431b",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "512cae7930d94770"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "2b68527930e143ab",
+       "name": "get_payment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_payment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PEV-8233-1\", \"PEV-8233-2\", \"PEV-8233-3\", \"PEV-8233-4\", \"PEV-8233-5\", \"PEV-8233-6\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "afe0185419d15c49cae9cf361f39eb20c375908b91ce5ca3cffa02b6d6313f28"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "89c9640828c5431b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "a58b1e7dd0a742f1",
+       "name": "get_order_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_order_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"ORD-8233\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "7201eaf776bf413c7146bc69b5e94141ff50a0f070a89c0753d086d27c0fc277"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "89c9640828c5431b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "54db84d52beb4219",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-8233-3\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-8233-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "62c4731f8dd7e6bc1bb0628d3ae31ba2c79f99452a972eeba24e3313efa1c65c"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "89c9640828c5431b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "e11848e25d7749dd",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-4"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-8233-4\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-8233-4\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "b6c6d4913ec79a1a8582896be6d0a5942d8248ca68a6c53f9b69e6772aa364e9"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "89c9640828c5431b"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "94f4e84ba6854a33",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286004010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "512cae7930d94770"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "aa79be3dc4c44060",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004011000",
+       "endTimeUnixNano": "1797440286004011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"DUP-R6\", \"status\": \"CONTRADICTED\", \"evidence_refs\": [{\"source_id\": \"EVD-8233-3\", \"lines\": \"L6\", \"quote\": \"50 percent now, 50 percent before dispatch\"}, {\"source_id\": \"EVD-8233-4\", ..."
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DUP-R6\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "71f265de5b5ac0a535d83ea6f9d65bc95b4f14c4b6e32c8c52ad621fce52efb0"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "94f4e84ba6854a33"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "64ef4bb14ee24623",
+       "name": "assessment by LLM",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004012000",
+       "endTimeUnixNano": "1797440286004012000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"CONTRADICTED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R6\", \"source_ids\": [\"EVD-8233-3\", \"EVD-8233-4\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "94f4e84ba6854a33"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "042ee76b89ed42f6",
+       "name": "model call, turn 4",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004013000",
+       "endTimeUnixNano": "1797440286004013000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "512cae7930d94770"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "47ac411e4b154182",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004014000",
+       "endTimeUnixNano": "1797440286006014000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "042ee76b89ed42f6"
+      },
+      {
+       "traceId": "d9d02d750ef44c27aff4be4a2fee7193",
+       "spanId": "8b64830bf2dc4e4a",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286006015000",
+       "endTimeUnixNano": "1797440286006015000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"DUP-R1\", \"source_ids\": [\"PEV-8233-3\", \"PEV-8233-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"DUP-R2\", \"source_ids\": [\"PEV-8233-1\", \"PEV-8233-4\"]}, {\"after\": \"UNEVALUATED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R3\", \"source_ids\": []}, {\"after\": \"UNEVALUATED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"DUP-R5\", \"source_ids\": [\"PEV-8233-1\", \"PEV-8233-4\", \"PEV-8233-3\", \"PEV-8233-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R6\", \"source_ids\": [\"EVD-8233-3\", \"EVD-8233-4\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"DUP-R7\", \"source_ids\": [\"EVD-8233-1\"]}], \"model_action\": \"ESCALATE\", \"triggers\": [{\"code\": \"NO_APPLICABLE_DECISION_RULE\", \"origin\": \"LLM\"}], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "ESCALATE"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "HYBRID"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "042ee76b89ed42f6"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "682b92a8e4af4410",
+       "name": "variant C: DUP-001",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286007000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "DUP-001"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"PARTIAL_REFUND\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"PASSED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-8f72880ce30f43cc"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "VALIDATED_OUTPUT"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "FINAL_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "a35f04f181c1f1f9e759fd6ccd3df6626bf74a1f41e605caa89c43e8adec587b"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "9fa4218e9b6c4d3c",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R1\", \"source_ids\": [\"PEV-5120-3\", \"PEV-5120-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"DUP-R2\", \"source_ids\": [\"PEV-5120-1\", \"PEV-5120-4\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R3\", \"source_ids\": []}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R5\", \"source_ids\": [\"PEV-5120-1\", \"PEV-5120-4\", \"PEV-5120-3\", \"PEV-5120-6\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R6\", \"source_ids\": []}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"DUP-R7\", \"source_ids\": [\"PEV-5120-7\"]}], \"triggers\": [{\"code\": \"PARTIAL_REFUND\", \"origin\": \"DETERMINISTIC\"}]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682b92a8e4af4410"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "6c96cf349dcc4dc6",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004002000",
+       "endTimeUnixNano": "1797440286004002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682b92a8e4af4410"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "5a961b8a25714949",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004003000",
+       "endTimeUnixNano": "1797440286004003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DUP-001\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "c0541871f2e5f98648611befa5ec80c750963ff628aca64b063ea8dde118c826"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "6c96cf349dcc4dc6"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "e936b74734c24fcb",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004004000",
+       "endTimeUnixNano": "1797440286004004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-DUP\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "24a8da349abe9b102cece7d566a7044a637d560b1e4881300a990426086ce835"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "6c96cf349dcc4dc6"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "e5057db20c4f4b59",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682b92a8e4af4410"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "1891c36cfef44a07",
+       "name": "get_payment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_payment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PEV-5120-1\", \"PEV-5120-2\", \"PEV-5120-3\", \"PEV-5120-4\", \"PEV-5120-5\", \"PEV-5120-6\", \"PEV-5120-7\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "0f43e5f629c26e5dda0eee583a04455df59f74bd280a402496d943c4443ba473"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e5057db20c4f4b59"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "4d053e52787d4a15",
+       "name": "get_order_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_order_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"ORD-5120\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "bca3eb58484c7e9ec162121fd51a6c5ad204b93f9ef88ed03076e1792243b8bf"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e5057db20c4f4b59"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "a18d1d72a521408d",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-5120-3\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-5120-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "18c229769d797fdb8cb5e6ea496737a56ca969968eeab41cd166208d911a7dbe"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "e5057db20c4f4b59"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "1a88857e00064a5a",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682b92a8e4af4410"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "d915abf9cadb47ae",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286004010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"DUP-R6\", \"status\": \"SATISFIED\", \"evidence_refs\": [{\"source_id\": \"EVD-5120-3\", \"lines\": \"L8\", \"quote\": \"client retried the same basket\"}], \"explanation\": \"The client sent the same b..."
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DUP-R6\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "c2dbc1d483ce905991b57049f1505bb1fa9c789a8ea00b94021ad75a0708f332"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "1a88857e00064a5a"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "37ca644ff43c4b79",
+       "name": "assessment by LLM",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004011000",
+       "endTimeUnixNano": "1797440286004011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R6\", \"source_ids\": [\"EVD-5120-3\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "1a88857e00064a5a"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "682cfee1d9604d33",
+       "name": "model call, turn 4",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004012000",
+       "endTimeUnixNano": "1797440286004012000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682b92a8e4af4410"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "80ea1ad12206428a",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004013000",
+       "endTimeUnixNano": "1797440286006013000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682cfee1d9604d33"
+      },
+      {
+       "traceId": "475507914aea45cc9c287dd07bbb121b",
+       "spanId": "43295db8bd9b45ff",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286006014000",
+       "endTimeUnixNano": "1797440286006014000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"DUP-R1\", \"source_ids\": [\"PEV-5120-3\", \"PEV-5120-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"DUP-R2\", \"source_ids\": [\"PEV-5120-1\", \"PEV-5120-4\"]}, {\"after\": \"UNEVALUATED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R3\", \"source_ids\": []}, {\"after\": \"UNEVALUATED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"DUP-R5\", \"source_ids\": [\"PEV-5120-1\", \"PEV-5120-4\", \"PEV-5120-3\", \"PEV-5120-6\"]}, {\"after\": \"SATISFIED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"DUP-R6\", \"source_ids\": [\"EVD-5120-3\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"DUP-R7\", \"source_ids\": [\"PEV-5120-7\"]}], \"model_action\": \"RECOMMEND_ACCEPT\", \"triggers\": [{\"code\": \"PARTIAL_REFUND\", \"origin\": \"DETERMINISTIC\"}], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "ESCALATE"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "682cfee1d9604d33"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "094b041ae56c4fc6",
+       "name": "variant C: PNR-003",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286005000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "PNR-003"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"INVALID_MODEL_OUTPUT\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"FAILED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-a3801a5d1f9943f5"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "FAILURE"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "FAIL_SAFE"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "INVALID_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "98aa65135b1650b3c8c91343ab41ad8ec9d8b23c93be0b6ddd68e7dfd1b016e1"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 2
+       }
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "0b38eeab37db4a9b",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R1\", \"source_ids\": [\"PEV-4688-3\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R2\", \"source_ids\": [\"ORD-4688\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"PNR-R3\", \"source_ids\": [\"SEV-4688-3\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"PNR-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R5\", \"source_ids\": [\"SEV-4688-3\", \"ORD-4688\"]}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"PNR-R6\", \"source_ids\": [\"EVD-4688-2\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "094b041ae56c4fc6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "eb495f22d34f43e2",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003002000",
+       "endTimeUnixNano": "1797440286003002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "094b041ae56c4fc6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "e75cb1b668d64169",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003003000",
+       "endTimeUnixNano": "1797440286003003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PNR-003\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "0e9d987bd558b71d9ed38a10e3d7d65f5e76bf740356c06598cc54c36da3c962"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "eb495f22d34f43e2"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "708dd6934f744b2c",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003004000",
+       "endTimeUnixNano": "1797440286003004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-PNR\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "a01a5258b44137a0935779d1829dd4d16a8b8baf4c0d95ebcd82f410bcfb4908"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "eb495f22d34f43e2"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "cf3bd7ceda324256",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003005000",
+       "endTimeUnixNano": "1797440286003005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "094b041ae56c4fc6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "d11aac70e9ed45dc",
+       "name": "get_shipment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003006000",
+       "endTimeUnixNano": "1797440286003006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_shipment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"SEV-4688-1\", \"SEV-4688-2\", \"SEV-4688-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "346a11e8685ba26cd530441a033c2a4a1f5bd93211c7056035227f7157abd663"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "cf3bd7ceda324256"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "89d53bb49cc348f0",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "094b041ae56c4fc6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "6c1d01eada7f4b55",
+       "name": "record_assessment",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "record_assessment"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-3-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"requirement_id\": \"PNR-R3\", \"status\": \"SATISFIED\", \"evidence_refs\": [{\"source_id\": \"SEV-4688-3\", \"field\": \"event_type\"}], \"explanation\": \"The parcel was delivered.\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": \"INVALID_ARGUMENTS\", \"returned_ids\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "12083ac7acf4aab39c5dbfea5f44bada2a23ea29854d8c86a17544895bc9e1b5"
+         }
+        }
+       ],
+       "status": {
+        "code": 2
+       },
+       "parentSpanId": "89d53bb49cc348f0"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "43d32ed3bec140c6",
+       "name": "model call, turn 4",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "4"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "094b041ae56c4fc6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "9be77af2bb084af0",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286005010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[\"the answer is PREPARE_DEFENSE, but the ledger gives RECOMMEND_ACCEPT\"]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 2
+       },
+       "parentSpanId": "43d32ed3bec140c6"
+      },
+      {
+       "traceId": "2dd5da133c374922beb85e68250730fc",
+       "spanId": "8f816c5270b146ab",
+       "name": "policy decision",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286005011000",
+       "endTimeUnixNano": "1797440286005011000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"ledger\": [{\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R1\", \"source_ids\": [\"PEV-4688-3\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R2\", \"source_ids\": [\"ORD-4688\"]}, {\"after\": \"CONTRADICTED\", \"before\": \"CONTRADICTED\", \"requirement_id\": \"PNR-R3\", \"source_ids\": [\"SEV-4688-3\"]}, {\"after\": \"UNEVALUATED\", \"before\": \"UNEVALUATED\", \"requirement_id\": \"PNR-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R5\", \"source_ids\": [\"SEV-4688-3\", \"ORD-4688\"]}, {\"after\": \"SATISFIED\", \"before\": \"SATISFIED\", \"requirement_id\": \"PNR-R6\", \"source_ids\": [\"EVD-4688-2\"]}], \"model_action\": \"PREPARE_DEFENSE\", \"triggers\": [], \"unresolved\": []}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "RECOMMEND_ACCEPT"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "43d32ed3bec140c6"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "a2c9ca1c8cee40d3",
+       "name": "variant C: DUP-002",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286005000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "DUP-002"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"INVALID_MODEL_OUTPUT\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"FAILED\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-9ff246b0be35495c"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "FAILURE"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "FAIL_SAFE"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "INVALID_ANSWER"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "647670a449d0709fa8e656428a6aafe15af3d1f22b649b7a93121e2157e1160d"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 2
+       }
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "458c3c6025164cb8",
+       "name": "assessment by DETERMINISTIC",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000001000",
+       "endTimeUnixNano": "1797440286000001000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "CHAIN"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"changes\": [{\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R1\", \"source_ids\": [\"PEV-5233-3\", \"PEV-5233-6\"]}, {\"after\": \"CONTRADICTED\", \"before\": null, \"requirement_id\": \"DUP-R2\", \"source_ids\": [\"PEV-5233-1\", \"PEV-5233-4\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R3\", \"source_ids\": []}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R4\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R5\", \"source_ids\": [\"PEV-5233-1\", \"PEV-5233-4\", \"PEV-5233-3\", \"PEV-5233-6\"]}, {\"after\": \"UNEVALUATED\", \"before\": null, \"requirement_id\": \"DUP-R6\", \"source_ids\": []}, {\"after\": \"SATISFIED\", \"before\": null, \"requirement_id\": \"DUP-R7\", \"source_ids\": [\"EVD-5233-2\"]}], \"triggers\": []}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.assessment_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a2c9ca1c8cee40d3"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "0aa7d0cc804748b5",
+       "name": "model call, turn 1",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003002000",
+       "endTimeUnixNano": "1797440286003002000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a2c9ca1c8cee40d3"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "de2db0be09894282",
+       "name": "get_case",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003003000",
+       "endTimeUnixNano": "1797440286003003000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_case"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DUP-002\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "c0f1add9ee52613ccb34a898c084e1b835a5d0402411929d6fb8f925456844d7"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "0aa7d0cc804748b5"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "9b7ac8c595374263",
+       "name": "get_policy",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286003004000",
+       "endTimeUnixNano": "1797440286003004000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_policy"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-1-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"DEMO-DUP\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "24a8da349abe9b102cece7d566a7044a637d560b1e4881300a990426086ce835"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "0aa7d0cc804748b5"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "9f2fc9bef21f4f85",
+       "name": "model call, turn 2",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004005000",
+       "endTimeUnixNano": "1797440286004005000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "2"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a2c9ca1c8cee40d3"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "336ca60221bf4dde",
+       "name": "get_payment_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004006000",
+       "endTimeUnixNano": "1797440286004006000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_payment_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-1"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"PEV-5233-1\", \"PEV-5233-2\", \"PEV-5233-3\", \"PEV-5233-4\", \"PEV-5233-5\", \"PEV-5233-6\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "852433d777aca0e7947cdb81f59c2dcbad8843f79ce043556c1ddb090ea24536"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "9f2fc9bef21f4f85"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "8f9660879c4b43dd",
+       "name": "get_order_events",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004007000",
+       "endTimeUnixNano": "1797440286004007000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_order_events"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-2"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"ORD-5233\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "df1b9cbba4e5ff559ee183dda173f7448af49424107580400f3b3cc1c6e5e01e"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "9f2fc9bef21f4f85"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "d2baf8abb11a49ae",
+       "name": "get_evidence_document",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004008000",
+       "endTimeUnixNano": "1797440286004008000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "TOOL"
+         }
+        },
+        {
+         "key": "tool.name",
+         "value": {
+          "stringValue": "get_evidence_document"
+         }
+        },
+        {
+         "key": "tool.id",
+         "value": {
+          "stringValue": "call-2-3"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"evidence_id\": \"EVD-5233-3\"}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"error\": null, \"returned_ids\": [\"EVD-5233-3\"]}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.executed",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "disputeos.result_sha256",
+         "value": {
+          "stringValue": "d51ac8018a9acaa6161520102a3f5588635a4ad950e1923e4e16ec22aee24436"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "9f2fc9bef21f4f85"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "18e3d3a688d440ea",
+       "name": "model call, turn 3",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004009000",
+       "endTimeUnixNano": "1797440286004009000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "fake-scripted-v1"
+         }
+        },
+        {
+         "key": "disputeos.turn",
+         "value": {
+          "intValue": "3"
+         }
+        },
+        {
+         "key": "disputeos.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "disputeos.outcome",
+         "value": {
+          "stringValue": "COMPLETED"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       },
+       "parentSpanId": "a2c9ca1c8cee40d3"
+      },
+      {
+       "traceId": "b87f8a9db8a04314904e80b8b14fec09",
+       "spanId": "83b3881348c949bc",
+       "name": "validation",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286004010000",
+       "endTimeUnixNano": "1797440286005010000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "GUARDRAIL"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "[\"not assessed, but needed for a decision: DUP-R6\"]"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        }
+       ],
+       "status": {
+        "code": 2
+       },
+       "parentSpanId": "18e3d3a688d440ea"
+      },
+      {
+       "traceId": "0ec2422e1ae0453098ad1247c5536d8f",
+       "spanId": "2d20405bdf964a6f",
+       "name": "variant C: SUB-303",
+       "kind": 1,
+       "startTimeUnixNano": "1797440286000000000",
+       "endTimeUnixNano": "1797440286003000000",
+       "attributes": [
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "AGENT"
+         }
+        },
+        {
+         "key": "agent.name",
+         "value": {
+          "stringValue": "disputeos-variant-c"
+         }
+        },
+        {
+         "key": "session.id",
+         "value": {
+          "stringValue": "EXP-scenarios"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "SUB-303"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "text/plain"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "{\"human_review_required\": true, \"reason_codes\": [\"DEADLINE_UNKNOWN\"], \"recommended_action\": \"ESCALATE\", \"validation_status\": \"NOT_RUN\"}"
+         }
+        },
+        {
+         "key": "output.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "disputeos.run_id",
+         "value": {
+          "stringValue": "RUN-6e548650f4e843a6"
+         }
+        },
+        {
+         "key": "disputeos.execution_origin",
+         "value": {
+          "stringValue": "SIMULATED"
+         }
+        },
+        {
+         "key": "disputeos.decision_source",
+         "value": {
+          "stringValue": "SAFETY_GATE"
+         }
+        },
+        {
+         "key": "disputeos.decision_origin",
+         "value": {
+          "stringValue": "DETERMINISTIC"
+         }
+        },
+        {
+         "key": "disputeos.termination",
+         "value": {
+          "stringValue": "SAFETY_GATE"
+         }
+        },
+        {
+         "key": "disputeos.packet_sha256",
+         "value": {
+          "stringValue": "7b658aecebf1a98ad02b63fecef78257ad0132823f5031501d267668ea3958b9"
+         }
+        },
+        {
+         "key": "disputeos.prompt_sha256",
+         "value": {
+          "stringValue": "6e9caf4fff42b081d36e0748dc5223492402b5bc2c097d90b2226e6a530a7b6d"
+         }
+        },
+        {
+         "key": "disputeos.config_sha256",
+         "value": {
+          "stringValue": "b9d606105b523f94c8bb4d2f09d8b7a6c0f0af41d3752263caf67db6b2bd6f65"
+         }
+        },
+        {
+         "key": "disputeos.provider",
+         "value": {
+          "stringValue": "fake"
+         }
+        }
+       ],
+       "status": {
+        "code": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

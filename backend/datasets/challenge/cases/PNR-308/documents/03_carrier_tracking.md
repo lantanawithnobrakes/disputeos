@@ -1,0 +1,8 @@
+# Carrier tracking history
+
+Synthetic demo document EVD-9289-3, recorded 2026-04-11T07:11:06Z
+
+event,time,status,shipment,order,address
+SEV-9289-1,2026-03-31T09:45:02Z,LABEL_CREATED,SHP-9289,ORD-9289,ADDR-H29
+SEV-9289-2,2026-04-02T20:55:21Z,IN_TRANSIT,SHP-9289,ORD-9289,not recorded
+SEV-9289-3,2026-04-07T23:50:20Z,DELIVERED,SHP-9289,ORD-9289,ADDR-H29

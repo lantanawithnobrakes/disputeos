@@ -1,0 +1,154 @@
+{
+  "snapshot_at": "2026-02-07T11:15:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-101",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "You billed me although the membership was cancelled.",
+    "transaction_id": "TXN-8851A",
+    "disputed_amount_minor": 2300,
+    "currency": "EUR",
+    "opened_at": "2026-02-03T10:40:50Z",
+    "response_due_at": "2026-02-23T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "PEV-8851-1",
+      "transaction_id": "TXN-8851A",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 2300,
+      "currency": "EUR",
+      "occurred_at": "2026-01-27T06:00:06Z",
+      "related_event_id": null,
+      "source_id": "EVD-8851-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "PEV-8851-2",
+      "transaction_id": "TXN-8851A",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 2300,
+      "currency": "EUR",
+      "occurred_at": "2026-01-27T06:00:14Z",
+      "related_event_id": "PEV-8851-1",
+      "source_id": "EVD-8851-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "PEV-8851-3",
+      "transaction_id": "TXN-8851A",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 2300,
+      "currency": "EUR",
+      "occurred_at": "2026-01-28T02:25:00Z",
+      "related_event_id": "PEV-8851-2",
+      "source_id": "EVD-8851-1"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "BEV-8851-1",
+      "subscription_id": "SUB-8851",
+      "event_type": "STARTED",
+      "occurred_at": "2025-09-29T18:20:58Z",
+      "terms_version": "terms-6",
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-8851-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "BEV-8851-2",
+      "subscription_id": "SUB-8851",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-01-20T20:11:48Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": "2026-01-28T00:00:00Z",
+      "source_id": "EVD-8851-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "event_id": "BEV-8851-3",
+      "subscription_id": "SUB-8851",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-01-27T06:00:06Z",
+      "terms_version": null,
+      "transaction_id": "TXN-8851A",
+      "period_start": "2026-01-27T00:00:00Z",
+      "period_end": "2026-02-26T00:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-8851-2"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "evidence_id": "EVD-8851-1",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Ledger extract",
+      "locator": "documents/01_payment_ledger.md",
+      "sha256": "37027dec525d5fcc209106ff8ef78f723761cea15caca85b3a098ade814b1e57",
+      "created_at": "2026-02-07T09:22:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "evidence_id": "EVD-8851-2",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription history export",
+      "locator": "documents/02_subscription_history.md",
+      "sha256": "8bfa58d9061cbe63accebcb9f1da5c4869b8043a0334ca5ae07dfba84f365a3d",
+      "created_at": "2026-02-07T09:22:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "evidence_id": "EVD-8851-3",
+      "document_type": "TERMS_OF_SERVICE",
+      "title": "Subscription terms",
+      "locator": "documents/03_terms_of_service.md",
+      "sha256": "aa147a668a6623a5c447e7d43056a193b2b4c54997d0d42cdc257ee3e4d6d59c",
+      "created_at": "2025-08-31T00:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "evidence_id": "EVD-8851-4",
+      "document_type": "CUSTOMER_MESSAGE",
+      "title": "Welcome email",
+      "locator": "documents/04_customer_message.md",
+      "sha256": "22f182eedb5cf70dd7bb330de95a2dbf8d57271cb310ec9207fd2fe8a8d0e16d",
+      "created_at": "2025-09-19T18:22:09Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-101",
+      "evidence_id": "EVD-8851-5",
+      "document_type": "USAGE_LOG",
+      "title": "Account activity log",
+      "locator": "documents/05_usage_log.md",
+      "sha256": "122857dde9c6ad791a1d3a250e91b973c5b22db7b88093368e963e79d36366a9",
+      "created_at": "2026-02-02T08:20:16Z"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "snapshot_at": "2026-11-09T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-002",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "My cancellation was for the end of October. I should not have paid for November.",
+    "transaction_id": "TXN-6105K",
+    "disputed_amount_minor": 2750,
+    "currency": "EUR",
+    "opened_at": "2026-11-06T10:30:00Z",
+    "response_due_at": "2026-11-22T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "PEV-6105-1",
+      "transaction_id": "TXN-6105K",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-11-01T00:00:00Z",
+      "related_event_id": null,
+      "source_id": "EVD-6105-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "PEV-6105-2",
+      "transaction_id": "TXN-6105K",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-11-01T00:00:02Z",
+      "related_event_id": "PEV-6105-1",
+      "source_id": "EVD-6105-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "PEV-6105-3",
+      "transaction_id": "TXN-6105K",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-11-02T02:00:00Z",
+      "related_event_id": "PEV-6105-2",
+      "source_id": "EVD-6105-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "BEV-6105-1",
+      "subscription_id": "SUB-6105",
+      "event_type": "STARTED",
+      "occurred_at": "2026-07-01T14:20:00Z",
+      "terms_version": "terms-3",
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-6105-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "BEV-6105-2",
+      "subscription_id": "SUB-6105",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-10-18T07:55:40Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": "2026-11-01T00:00:00Z",
+      "source_id": "EVD-6105-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "event_id": "BEV-6105-3",
+      "subscription_id": "SUB-6105",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-11-01T00:00:00Z",
+      "terms_version": null,
+      "transaction_id": "TXN-6105K",
+      "period_start": "2026-11-01T00:00:00Z",
+      "period_end": "2026-12-01T00:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-6105-1"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "evidence_id": "EVD-6105-1",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription history export",
+      "locator": "documents/subscription_history.md",
+      "sha256": "b97753c7fdeabebaca89de6d5bd163bf1615eba49c7d11eeb15b4b10de7abac0",
+      "created_at": "2026-11-09T08:10:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "evidence_id": "EVD-6105-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "41b8ed664560085a55d354c0057028db738486e71c67e00798f192cbbeb6e19f",
+      "created_at": "2026-11-09T08:15:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-002",
+      "evidence_id": "EVD-6105-3",
+      "document_type": "TERMS_OF_SERVICE",
+      "title": "Subscription terms",
+      "locator": "documents/terms.md",
+      "sha256": "2fdd46cbbe655f257095a3d0ba2098e104e24b6c3e283db74a163b7046dd3102",
+      "created_at": "2026-05-01T00:00:00Z"
+    }
+  ]
+}

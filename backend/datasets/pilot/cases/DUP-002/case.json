@@ -1,0 +1,154 @@
+{
+  "snapshot_at": "2026-11-05T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "DUP-002",
+    "category": "DUPLICATE_PAYMENT",
+    "claim_text": "Two identical payments left my account for a single chair.",
+    "transaction_id": "TXN-5233B",
+    "disputed_amount_minor": 31240,
+    "currency": "EUR",
+    "opened_at": "2026-11-03T12:00:00Z",
+    "response_due_at": "2026-11-19T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "order_id": "ORD-5233",
+      "customer_token": "CUST-2530",
+      "item_summary": "1 x ergonomic office chair",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "ordered_at": "2026-10-24T08:46:50Z",
+      "promised_delivery_by": "2026-11-04T23:59:59Z",
+      "delivery_address_token": "ADDR-H08",
+      "source_id": "EVD-5233-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-1",
+      "transaction_id": "TXN-5233A",
+      "order_id": "ORD-5233",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-24T08:46:58Z",
+      "related_event_id": null,
+      "source_id": "EVD-5233-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-2",
+      "transaction_id": "TXN-5233A",
+      "order_id": "ORD-5233",
+      "event_type": "CAPTURE",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-24T08:47:24Z",
+      "related_event_id": "PEV-5233-1",
+      "source_id": "EVD-5233-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-3",
+      "transaction_id": "TXN-5233A",
+      "order_id": "ORD-5233",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-26T02:00:00Z",
+      "related_event_id": "PEV-5233-2",
+      "source_id": "EVD-5233-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-4",
+      "transaction_id": "TXN-5233B",
+      "order_id": "ORD-5233",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-24T08:47:22Z",
+      "related_event_id": null,
+      "source_id": "EVD-5233-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-5",
+      "transaction_id": "TXN-5233B",
+      "order_id": "ORD-5233",
+      "event_type": "CAPTURE",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-24T08:47:25Z",
+      "related_event_id": "PEV-5233-4",
+      "source_id": "EVD-5233-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "event_id": "PEV-5233-6",
+      "transaction_id": "TXN-5233B",
+      "order_id": "ORD-5233",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 31240,
+      "currency": "EUR",
+      "occurred_at": "2026-10-26T02:00:00Z",
+      "related_event_id": "PEV-5233-5",
+      "source_id": "EVD-5233-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "evidence_id": "EVD-5233-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "2a94c41587c0c8109d52ce467a9ae0072d1e6feb1bb5af7f58ba79814459ab26",
+      "created_at": "2026-10-24T08:48:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "evidence_id": "EVD-5233-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "5c4e524c19e480cb3a656f5a945a55510be02a45508d8516de00884d5754d90e",
+      "created_at": "2026-11-05T08:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "evidence_id": "EVD-5233-3",
+      "document_type": "CHECKOUT_LOG",
+      "title": "Checkout service log",
+      "locator": "documents/checkout_log.md",
+      "sha256": "06c9df701042d923c82ec8fbc841bd4d4d3f38111b5e804d35772406a2167da0",
+      "created_at": "2026-11-04T16:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-002",
+      "evidence_id": "EVD-5233-4",
+      "document_type": "WAREHOUSE_RECORD",
+      "title": "Warehouse dispatch note",
+      "locator": "documents/dispatch_note.md",
+      "sha256": "75c59626efda789d55c7f1b7cba58b898bcd0fa14fc160670b432a12c3fc057b",
+      "created_at": "2026-10-26T14:00:00Z"
+    }
+  ]
+}

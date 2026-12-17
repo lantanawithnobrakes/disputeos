@@ -1,0 +1,12 @@
+.DS_Store
+.venv*/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+node_modules/
+dist/
+/backend/artifacts/
+/frontend/e2e/results.json
+.env
+.env.*
+!.env.example

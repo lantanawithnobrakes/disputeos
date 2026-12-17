@@ -1,0 +1,122 @@
+[
+  {
+    "case": "PNR-002",
+    "variant": "A",
+    "origin": "REAL_LLM",
+    "action": "ESCALATE",
+    "decided_by": "FAILURE",
+    "duration_ms": 23607,
+    "model_calls": 1,
+    "input_tokens": 6050,
+    "output_tokens": 1179,
+    "server_timing": [
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 3460,
+        "generation_ms": 20100
+      }
+    ],
+    "errors": []
+  },
+  {
+    "case": "PNR-002",
+    "variant": "B",
+    "origin": "REAL_LLM",
+    "action": "ESCALATE",
+    "decided_by": "FAILURE",
+    "duration_ms": 11706,
+    "model_calls": 6,
+    "input_tokens": 39081,
+    "output_tokens": 377,
+    "server_timing": [
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 1942,
+        "generation_ms": 453
+      },
+      {
+        "requests": 1,
+        "load_ms": 3,
+        "prompt_ms": 1021,
+        "generation_ms": 4311
+      },
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 1365,
+        "generation_ms": 562
+      },
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 241,
+        "generation_ms": 581
+      },
+      {
+        "requests": 1,
+        "load_ms": 3,
+        "prompt_ms": 340,
+        "generation_ms": 232
+      },
+      {
+        "requests": 1,
+        "load_ms": 3,
+        "prompt_ms": 159,
+        "generation_ms": 230
+      }
+    ],
+    "errors": []
+  },
+  {
+    "case": "PNR-002",
+    "variant": "C",
+    "origin": "REAL_LLM",
+    "action": "ESCALATE",
+    "decided_by": "FAILURE",
+    "duration_ms": 20817,
+    "model_calls": 6,
+    "input_tokens": 51422,
+    "output_tokens": 791,
+    "server_timing": [
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 2881,
+        "generation_ms": 2217
+      },
+      {
+        "requests": 1,
+        "load_ms": 3,
+        "prompt_ms": 1683,
+        "generation_ms": 2584
+      },
+      {
+        "requests": 1,
+        "load_ms": 3,
+        "prompt_ms": 1135,
+        "generation_ms": 2295
+      },
+      {
+        "requests": 1,
+        "load_ms": 4,
+        "prompt_ms": 238,
+        "generation_ms": 3242
+      },
+      {
+        "requests": 1,
+        "load_ms": 2,
+        "prompt_ms": 291,
+        "generation_ms": 1810
+      },
+      {
+        "requests": 1,
+        "load_ms": 4,
+        "prompt_ms": 204,
+        "generation_ms": 1801
+      }
+    ],
+    "errors": []
+  }
+]

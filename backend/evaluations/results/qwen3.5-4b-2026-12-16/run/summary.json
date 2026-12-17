@@ -1,0 +1,56 @@
+{
+  "note": "REAL: a language model produced these runs on synthetic cases. They have not been scored. Any cost shown is an estimate.",
+  "operational": {
+    "runs": 3,
+    "execution_origin": {
+      "REAL_LLM": 3
+    },
+    "decision_source": {
+      "FAILURE": 3
+    },
+    "decision_origin": {
+      "FAIL_SAFE": 3
+    },
+    "runs_without_model_call": 0,
+    "validation_status": {
+      "FAILED": 1,
+      "NOT_RUN": 2
+    },
+    "model_calls": 13,
+    "attempt_outcome": {
+      "COMPLETED": 13
+    },
+    "calls_with_reported_usage": 13,
+    "input_tokens": 96553,
+    "output_tokens": 2347,
+    "cache_read_tokens": 72635,
+    "reasoning_tokens": 0
+  },
+  "budget": {
+    "max_tokens": 2000000,
+    "max_calls": 90,
+    "charged_tokens": 98900,
+    "calls": 13,
+    "calls_charged_at_reservation": 0,
+    "calls_over_reservation": 0
+  },
+  "llm_performance": {
+    "eligible_runs": 3,
+    "excluded_simulated_runs": 0,
+    "metrics": null,
+    "note": "Scoring is not implemented."
+  },
+  "agent": {
+    "termination": {
+      "INVALID_ANSWER": 1,
+      "REFUSED_CALL_LIMIT": 2
+    },
+    "tool_calls_requested": 27,
+    "tool_calls_executed": 21,
+    "tool_errors": {
+      "NOT_FOUND": 2,
+      "REPEATED_CALL": 2,
+      "INVALID_ARGUMENTS": 4
+    }
+  }
+}

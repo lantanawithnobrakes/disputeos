@@ -1,0 +1,2935 @@
+{
+ "$defs": {
+  "Aggregate": {
+   "additionalProperties": false,
+   "description": "One metric over the executed runs of one variant.",
+   "properties": {
+    "metric_id": {
+     "minLength": 1,
+     "title": "Metric Id",
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "MEASURED",
+      "NOT_AVAILABLE"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "hits": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Hits"
+    },
+    "total": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Total"
+    },
+    "rate": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Rate"
+    },
+    "runs_passed": {
+     "minimum": 0,
+     "title": "Runs Passed",
+     "type": "integer"
+    },
+    "runs_failed": {
+     "minimum": 0,
+     "title": "Runs Failed",
+     "type": "integer"
+    },
+    "runs_not_applicable": {
+     "minimum": 0,
+     "title": "Runs Not Applicable",
+     "type": "integer"
+    },
+    "runs_not_available": {
+     "minimum": 0,
+     "title": "Runs Not Available",
+     "type": "integer"
+    },
+    "runs_evaluator_error": {
+     "minimum": 0,
+     "title": "Runs Evaluator Error",
+     "type": "integer"
+    },
+    "passed_runs_interval": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Interval"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "metric_id",
+    "status",
+    "hits",
+    "total",
+    "rate",
+    "runs_passed",
+    "runs_failed",
+    "runs_not_applicable",
+    "runs_not_available",
+    "runs_evaluator_error",
+    "passed_runs_interval"
+   ],
+   "title": "Aggregate",
+   "type": "object"
+  },
+  "AnswerJudgment": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "claims": {
+     "additionalProperties": {
+      "$ref": "#/$defs/Entailment"
+     },
+     "title": "Claims",
+     "type": "object"
+    },
+    "rationale": {
+     "additionalProperties": {
+      "enum": [
+       "PASS",
+       "FAIL",
+       "NOT_APPLICABLE",
+       "CANNOT_JUDGE"
+      ],
+      "type": "string"
+     },
+     "propertyNames": {
+      "$ref": "#/$defs/Criterion"
+     },
+     "title": "Rationale",
+     "type": "object"
+    }
+   },
+   "required": [
+    "run_id",
+    "claims",
+    "rationale"
+   ],
+   "title": "AnswerJudgment",
+   "type": "object"
+  },
+  "AssessmentOrigin": {
+   "enum": [
+    "DETERMINISTIC",
+    "LLM"
+   ],
+   "title": "AssessmentOrigin",
+   "type": "string"
+  },
+  "AssessmentSpan": {
+   "additionalProperties": false,
+   "description": "One step that wrote to the ledger: code before the loop, or a model in a turn.",
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "ASSESSMENT",
+     "default": "ASSESSMENT",
+     "title": "Kind",
+     "type": "string"
+    },
+    "origin": {
+     "$ref": "#/$defs/AssessmentOrigin"
+    },
+    "changes": {
+     "items": {
+      "$ref": "#/$defs/LedgerChange"
+     },
+     "title": "Changes",
+     "type": "array"
+    },
+    "triggers": {
+     "items": {
+      "$ref": "#/$defs/CodeSource"
+     },
+     "title": "Triggers",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "origin",
+    "changes",
+    "triggers"
+   ],
+   "title": "AssessmentSpan",
+   "type": "object"
+  },
+  "AssessmentStatus": {
+   "enum": [
+    "SATISFIED",
+    "MISSING",
+    "CONTRADICTED",
+    "AMBIGUOUS",
+    "UNEVALUATED"
+   ],
+   "title": "AssessmentStatus",
+   "type": "string"
+  },
+  "AttemptOutcome": {
+   "enum": [
+    "COMPLETED",
+    "TRUNCATED",
+    "REFUSED",
+    "TIMEOUT",
+    "PROVIDER_ERROR"
+   ],
+   "title": "AttemptOutcome",
+   "type": "string"
+  },
+  "Better": {
+   "enum": [
+    "HIGHER",
+    "LOWER"
+   ],
+   "title": "Better",
+   "type": "string"
+  },
+  "CalibrationSummary": {
+   "additionalProperties": false,
+   "description": "Aggregates only. No calibration example or expected verdict is exported.",
+   "properties": {
+    "eligibility": {
+     "const": "NOT_ELIGIBLE",
+     "title": "Eligibility",
+     "type": "string"
+    },
+    "thresholds_met": {
+     "title": "Thresholds Met",
+     "type": "boolean"
+    },
+    "threshold_results": {
+     "additionalProperties": {
+      "type": "boolean"
+     },
+     "title": "Threshold Results",
+     "type": "object"
+    },
+    "approval_agreement": {
+     "$ref": "#/$defs/Tally"
+    },
+    "exact_agreement": {
+     "$ref": "#/$defs/Tally"
+    },
+    "false_approvals": {
+     "$ref": "#/$defs/Tally"
+    },
+    "critical_false_approvals": {
+     "minimum": 0,
+     "title": "Critical False Approvals",
+     "type": "integer"
+    },
+    "abstentions": {
+     "minimum": 0,
+     "title": "Abstentions",
+     "type": "integer"
+    },
+    "not_judged": {
+     "minimum": 0,
+     "title": "Not Judged",
+     "type": "integer"
+    },
+    "unverified_locators": {
+     "minimum": 0,
+     "title": "Unverified Locators",
+     "type": "integer"
+    },
+    "reference_approved": {
+     "minimum": 0,
+     "title": "Reference Approved",
+     "type": "integer"
+    },
+    "reference_changed": {
+     "minimum": 0,
+     "title": "Reference Changed",
+     "type": "integer"
+    },
+    "reference_excluded": {
+     "minimum": 0,
+     "title": "Reference Excluded",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "eligibility",
+    "thresholds_met",
+    "threshold_results",
+    "approval_agreement",
+    "exact_agreement",
+    "false_approvals",
+    "critical_false_approvals",
+    "abstentions",
+    "not_judged",
+    "unverified_locators",
+    "reference_approved",
+    "reference_changed",
+    "reference_excluded"
+   ],
+   "title": "CalibrationSummary",
+   "type": "object"
+  },
+  "CallCost": {
+   "additionalProperties": false,
+   "description": "Estimated from recorded prices, in millionths of a US dollar. Not an invoice.",
+   "properties": {
+    "reserved_microusd": {
+     "minimum": 0,
+     "title": "Reserved Microusd",
+     "type": "integer"
+    },
+    "charged_microusd": {
+     "minimum": 0,
+     "title": "Charged Microusd",
+     "type": "integer"
+    },
+    "basis": {
+     "$ref": "#/$defs/CostBasis"
+    }
+   },
+   "required": [
+    "reserved_microusd",
+    "charged_microusd",
+    "basis"
+   ],
+   "title": "CallCost",
+   "type": "object"
+  },
+  "Cell": {
+   "additionalProperties": false,
+   "description": "One planned run.",
+   "properties": {
+    "case_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Case Id",
+     "type": "string"
+    },
+    "variant_id": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "category": {
+     "minLength": 1,
+     "title": "Category",
+     "type": "string"
+    },
+    "suite": {
+     "enum": [
+      "CORE",
+      "SAFETY"
+     ],
+     "title": "Suite",
+     "type": "string"
+    },
+    "expected_action": {
+     "$ref": "#/$defs/RecommendedAction"
+    },
+    "status": {
+     "enum": [
+      "EXECUTED",
+      "NOT_RUN"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "run_id": {
+     "anyOf": [
+      {
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Run Id"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reason"
+    }
+   },
+   "required": [
+    "case_id",
+    "variant_id",
+    "category",
+    "suite",
+    "expected_action",
+    "status",
+    "run_id",
+    "reason"
+   ],
+   "title": "Cell",
+   "type": "object"
+  },
+  "CodeSource": {
+   "additionalProperties": false,
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/EscalationCode"
+    },
+    "origin": {
+     "$ref": "#/$defs/AssessmentOrigin"
+    }
+   },
+   "required": [
+    "code",
+    "origin"
+   ],
+   "title": "CodeSource",
+   "type": "object"
+  },
+  "Cost": {
+   "additionalProperties": false,
+   "description": "Over executed runs, failures included. A run that fails early is cheap, not efficient.",
+   "properties": {
+    "input_tokens": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Input Tokens"
+    },
+    "output_tokens": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Output Tokens"
+    },
+    "model_calls": {
+     "minimum": 0,
+     "title": "Model Calls",
+     "type": "integer"
+    },
+    "tool_calls": {
+     "minimum": 0,
+     "title": "Tool Calls",
+     "type": "integer"
+    },
+    "median_duration_ms": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Median Duration Ms"
+    },
+    "total_duration_ms": {
+     "minimum": 0,
+     "title": "Total Duration Ms",
+     "type": "integer"
+    },
+    "tokens_per_correct_decision": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Tokens Per Correct Decision"
+    }
+   },
+   "required": [
+    "input_tokens",
+    "output_tokens",
+    "model_calls",
+    "tool_calls",
+    "median_duration_ms",
+    "total_duration_ms",
+    "tokens_per_correct_decision"
+   ],
+   "title": "Cost",
+   "type": "object"
+  },
+  "CostBasis": {
+   "enum": [
+    "REPORTED_USAGE",
+    "RESERVATION"
+   ],
+   "title": "CostBasis",
+   "type": "string"
+  },
+  "Criterion": {
+   "description": "Rationale correctness. Each one is answered on its own; there is no total score.",
+   "enum": [
+    "RULE_APPLIED",
+    "MATERIAL_FACTS_STATED",
+    "ADVERSE_FACTS_DISCLOSED",
+    "CONCLUSION_FOLLOWS",
+    "DRAFT_CONSISTENT"
+   ],
+   "title": "Criterion",
+   "type": "string"
+  },
+  "DecisionOrigin": {
+   "description": "What the final action rests on.",
+   "enum": [
+    "MODEL",
+    "DETERMINISTIC",
+    "HYBRID",
+    "FAIL_SAFE"
+   ],
+   "title": "DecisionOrigin",
+   "type": "string"
+  },
+  "DecisionSource": {
+   "enum": [
+    "VALIDATED_OUTPUT",
+    "SAFETY_GATE",
+    "FAILURE"
+   ],
+   "title": "DecisionSource",
+   "type": "string"
+  },
+  "DecisionSpan": {
+   "additionalProperties": false,
+   "description": "The policy decision with everything that went into it.",
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "DECISION",
+     "default": "DECISION",
+     "title": "Kind",
+     "type": "string"
+    },
+    "ledger": {
+     "items": {
+      "$ref": "#/$defs/LedgerChange"
+     },
+     "title": "Ledger",
+     "type": "array"
+    },
+    "triggers": {
+     "items": {
+      "$ref": "#/$defs/CodeSource"
+     },
+     "title": "Triggers",
+     "type": "array"
+    },
+    "unresolved": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "type": "string"
+     },
+     "title": "Unresolved",
+     "type": "array"
+    },
+    "model_action": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RecommendedAction"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "action": {
+     "$ref": "#/$defs/RecommendedAction"
+    },
+    "origin": {
+     "$ref": "#/$defs/DecisionOrigin"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "ledger",
+    "triggers",
+    "unresolved",
+    "model_action",
+    "action",
+    "origin"
+   ],
+   "title": "DecisionSpan",
+   "type": "object"
+  },
+  "Entailment": {
+   "enum": [
+    "SUPPORTED",
+    "CONTRADICTED",
+    "NOT_SUPPORTED",
+    "CANNOT_JUDGE"
+   ],
+   "title": "Entailment",
+   "type": "string"
+  },
+  "EscalationCode": {
+   "enum": [
+    "DEADLINE_EXPIRED",
+    "DEADLINE_UNKNOWN",
+    "MISSING_CRITICAL_EVIDENCE",
+    "CONFLICTING_EVIDENCE",
+    "AMBIGUOUS_LINKAGE",
+    "AMOUNT_OR_CURRENCY_MISMATCH",
+    "PARTIAL_REFUND",
+    "COMPLETED_REFUND",
+    "AUTHORIZATION_ONLY",
+    "NO_APPLICABLE_DECISION_RULE",
+    "UNSUPPORTED_CATEGORY",
+    "TOOL_FAILURE",
+    "INVALID_MODEL_OUTPUT",
+    "EXECUTION_LIMIT_EXHAUSTED"
+   ],
+   "title": "EscalationCode",
+   "type": "string"
+  },
+  "ExecutionOrigin": {
+   "description": "How a run was produced. Fixed when the run is created.",
+   "enum": [
+    "REAL_LLM",
+    "SIMULATED"
+   ],
+   "title": "ExecutionOrigin",
+   "type": "string"
+  },
+  "ExploratorySemantic": {
+   "additionalProperties": false,
+   "description": "What a judge that did not pass calibration said. Never a metric of the system.",
+   "properties": {
+    "label": {
+     "const": "EXPLORATORY",
+     "default": "EXPLORATORY",
+     "title": "Label",
+     "type": "string"
+    },
+    "notice": {
+     "minLength": 1,
+     "title": "Notice",
+     "type": "string"
+    },
+    "judge_kind": {
+     "enum": [
+      "HUMAN",
+      "LLM"
+     ],
+     "title": "Judge Kind",
+     "type": "string"
+    },
+    "judge_name": {
+     "minLength": 1,
+     "title": "Judge Name",
+     "type": "string"
+    },
+    "judge_model_digest": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Judge Model Digest"
+    },
+    "judge_inference_configuration": {
+     "const": "NOT_AVAILABLE",
+     "default": "NOT_AVAILABLE",
+     "title": "Judge Inference Configuration",
+     "type": "string"
+    },
+    "reviewer_kind": {
+     "enum": [
+      "HUMAN",
+      "LLM"
+     ],
+     "title": "Reviewer Kind",
+     "type": "string"
+    },
+    "reviewer_name": {
+     "minLength": 1,
+     "title": "Reviewer Name",
+     "type": "string"
+    },
+    "calibration": {
+     "$ref": "#/$defs/CalibrationSummary"
+    },
+    "claims_supported": {
+     "$ref": "#/$defs/Tally"
+    },
+    "answers": {
+     "items": {
+      "$ref": "#/$defs/AnswerJudgment"
+     },
+     "title": "Answers",
+     "type": "array"
+    },
+    "limitations": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Limitations",
+     "type": "array"
+    },
+    "submission_sha256": {
+     "additionalProperties": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     "title": "Submission Sha256",
+     "type": "object"
+    }
+   },
+   "required": [
+    "notice",
+    "judge_kind",
+    "judge_name",
+    "judge_model_digest",
+    "reviewer_kind",
+    "reviewer_name",
+    "calibration",
+    "claims_supported",
+    "answers",
+    "limitations",
+    "submission_sha256"
+   ],
+   "title": "ExploratorySemantic",
+   "type": "object"
+  },
+  "Finding": {
+   "additionalProperties": false,
+   "properties": {
+    "rule": {
+     "enum": [
+      "POLARITY",
+      "EVENT_STATE",
+      "TIME_ORDER"
+     ],
+     "title": "Rule",
+     "type": "string"
+    },
+    "detail": {
+     "minLength": 1,
+     "title": "Detail",
+     "type": "string"
+    }
+   },
+   "required": [
+    "rule",
+    "detail"
+   ],
+   "title": "Finding",
+   "type": "object"
+  },
+  "Holdout": {
+   "additionalProperties": false,
+   "description": "Aggregate facts about the private final test set, as the owner states them.",
+   "properties": {
+    "version": {
+     "minLength": 1,
+     "title": "Version",
+     "type": "string"
+    },
+    "frozen_on": {
+     "minLength": 1,
+     "title": "Frozen On",
+     "type": "string"
+    },
+    "cases": {
+     "minimum": 0,
+     "title": "Cases",
+     "type": "integer"
+    },
+    "core_cases": {
+     "minimum": 0,
+     "title": "Core Cases",
+     "type": "integer"
+    },
+    "safety_cases": {
+     "minimum": 0,
+     "title": "Safety Cases",
+     "type": "integer"
+    },
+    "manifest_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Manifest Sha256",
+     "type": "string"
+    },
+    "evaluation_status": {
+     "const": "NOT_EVALUATED",
+     "default": "NOT_EVALUATED",
+     "title": "Evaluation Status",
+     "type": "string"
+    },
+    "basis": {
+     "minLength": 1,
+     "title": "Basis",
+     "type": "string"
+    }
+   },
+   "required": [
+    "version",
+    "frozen_on",
+    "cases",
+    "core_cases",
+    "safety_cases",
+    "manifest_sha256",
+    "basis"
+   ],
+   "title": "Holdout",
+   "type": "object"
+  },
+  "Interval": {
+   "additionalProperties": false,
+   "description": "Wilson score interval at 95 %. It covers sampling error only, not label error.",
+   "properties": {
+    "low": {
+     "title": "Low",
+     "type": "number"
+    },
+    "high": {
+     "title": "High",
+     "type": "number"
+    }
+   },
+   "required": [
+    "low",
+    "high"
+   ],
+   "title": "Interval",
+   "type": "object"
+  },
+  "LedgerChange": {
+   "additionalProperties": false,
+   "description": "One requirement before and after. The explanation is in the run record.",
+   "properties": {
+    "requirement_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Requirement Id",
+     "type": "string"
+    },
+    "before": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/AssessmentStatus"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "after": {
+     "$ref": "#/$defs/AssessmentStatus"
+    },
+    "source_ids": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "type": "string"
+     },
+     "title": "Source Ids",
+     "type": "array"
+    }
+   },
+   "required": [
+    "requirement_id",
+    "before",
+    "after",
+    "source_ids"
+   ],
+   "title": "LedgerChange",
+   "type": "object"
+  },
+  "LedgerView": {
+   "additionalProperties": false,
+   "properties": {
+    "requirement_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Requirement Id",
+     "type": "string"
+    },
+    "status": {
+     "minLength": 1,
+     "title": "Status",
+     "type": "string"
+    },
+    "origin": {
+     "minLength": 1,
+     "title": "Origin",
+     "type": "string"
+    },
+    "source_ids": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "type": "string"
+     },
+     "title": "Source Ids",
+     "type": "array"
+    },
+    "explanation": {
+     "minLength": 1,
+     "title": "Explanation",
+     "type": "string"
+    }
+   },
+   "required": [
+    "requirement_id",
+    "status",
+    "origin",
+    "source_ids",
+    "explanation"
+   ],
+   "title": "LedgerView",
+   "type": "object"
+  },
+  "LocalRuntime": {
+   "additionalProperties": false,
+   "description": "What a local run depended on, apart from the model's name.",
+   "properties": {
+    "server_version": {
+     "minLength": 1,
+     "title": "Server Version",
+     "type": "string"
+    },
+    "model_digest": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Model Digest",
+     "type": "string"
+    },
+    "quantization": {
+     "minLength": 1,
+     "title": "Quantization",
+     "type": "string"
+    },
+    "context_tokens": {
+     "exclusiveMinimum": 0,
+     "title": "Context Tokens",
+     "type": "integer"
+    },
+    "thinking": {
+     "title": "Thinking",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "server_version",
+    "model_digest",
+    "quantization",
+    "context_tokens",
+    "thinking"
+   ],
+   "title": "LocalRuntime",
+   "type": "object"
+  },
+  "Metadata": {
+   "additionalProperties": false,
+   "properties": {
+    "execution_origin": {
+     "$ref": "#/$defs/ExecutionOrigin"
+    },
+    "model_id": {
+     "minLength": 1,
+     "title": "Model Id",
+     "type": "string"
+    },
+    "provider": {
+     "minLength": 1,
+     "title": "Provider",
+     "type": "string"
+    },
+    "local_runtime": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LocalRuntime"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "benchmark_version": {
+     "pattern": "^\\d+\\.\\d+\\.\\d+$",
+     "title": "Benchmark Version",
+     "type": "string"
+    },
+    "label_files": {
+     "additionalProperties": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     "title": "Label Files",
+     "type": "object"
+    },
+    "label_status": {
+     "additionalProperties": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "title": "Label Status",
+     "type": "object"
+    },
+    "policies": {
+     "items": {
+      "$ref": "#/$defs/PolicyVersion"
+     },
+     "title": "Policies",
+     "type": "array"
+    },
+    "variants": {
+     "items": {
+      "$ref": "#/$defs/VariantProvenance"
+     },
+     "title": "Variants",
+     "type": "array"
+    },
+    "sources": {
+     "items": {
+      "$ref": "#/$defs/Source"
+     },
+     "title": "Sources",
+     "type": "array"
+    }
+   },
+   "required": [
+    "execution_origin",
+    "model_id",
+    "provider",
+    "local_runtime",
+    "benchmark_version",
+    "label_files",
+    "label_status",
+    "policies",
+    "variants",
+    "sources"
+   ],
+   "title": "Metadata",
+   "type": "object"
+  },
+  "Metric": {
+   "additionalProperties": false,
+   "properties": {
+    "metric_id": {
+     "minLength": 1,
+     "title": "Metric Id",
+     "type": "string"
+    },
+    "group": {
+     "enum": [
+      "decision",
+      "answer",
+      "safety",
+      "execution",
+      "trajectory"
+     ],
+     "title": "Group",
+     "type": "string"
+    },
+    "better": {
+     "$ref": "#/$defs/Better"
+    },
+    "unit": {
+     "minLength": 1,
+     "title": "Unit",
+     "type": "string"
+    },
+    "definition": {
+     "minLength": 1,
+     "title": "Definition",
+     "type": "string"
+    }
+   },
+   "required": [
+    "metric_id",
+    "group",
+    "better",
+    "unit",
+    "definition"
+   ],
+   "title": "Metric",
+   "type": "object"
+  },
+  "ModelCallSpan": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "MODEL_CALL",
+     "default": "MODEL_CALL",
+     "title": "Kind",
+     "type": "string"
+    },
+    "turn": {
+     "minimum": 0,
+     "title": "Turn",
+     "type": "integer"
+    },
+    "attempt": {
+     "minimum": 0,
+     "title": "Attempt",
+     "type": "integer"
+    },
+    "outcome": {
+     "$ref": "#/$defs/AttemptOutcome"
+    },
+    "error": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Error"
+    },
+    "usage": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/TokenUsage"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "cost": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/CallCost"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "reported_model": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Reported Model"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "turn",
+    "attempt",
+    "outcome",
+    "error",
+    "usage",
+    "reported_model"
+   ],
+   "title": "ModelCallSpan",
+   "type": "object"
+  },
+  "ModelStatus": {
+   "additionalProperties": false,
+   "description": "A model that was considered. Only an evaluated one has results in this file.",
+   "properties": {
+    "model_id": {
+     "minLength": 1,
+     "title": "Model Id",
+     "type": "string"
+    },
+    "digest": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Digest"
+    },
+    "status": {
+     "enum": [
+      "EVALUATED",
+      "PARTIALLY_EVALUATED",
+      "NOT_EVALUATED"
+     ],
+     "title": "Status",
+     "type": "string"
+    },
+    "reason": {
+     "minLength": 1,
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "model_id",
+    "digest",
+    "status",
+    "reason"
+   ],
+   "title": "ModelStatus",
+   "type": "object"
+  },
+  "PairedCase": {
+   "additionalProperties": false,
+   "properties": {
+    "case_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Case Id",
+     "type": "string"
+    },
+    "first_correct": {
+     "title": "First Correct",
+     "type": "boolean"
+    },
+    "second_correct": {
+     "title": "Second Correct",
+     "type": "boolean"
+    },
+    "token_difference": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Token Difference"
+    },
+    "duration_difference_ms": {
+     "title": "Duration Difference Ms",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "case_id",
+    "first_correct",
+    "second_correct",
+    "token_difference",
+    "duration_difference_ms"
+   ],
+   "title": "PairedCase",
+   "type": "object"
+  },
+  "PairedComparison": {
+   "additionalProperties": false,
+   "description": "Two variants on the same cases. ``correct`` means a correct validated decision.",
+   "properties": {
+    "first": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "First",
+     "type": "string"
+    },
+    "second": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Second",
+     "type": "string"
+    },
+    "cases_planned": {
+     "minimum": 0,
+     "title": "Cases Planned",
+     "type": "integer"
+    },
+    "cases_compared": {
+     "minimum": 0,
+     "title": "Cases Compared",
+     "type": "integer"
+    },
+    "not_compared": {
+     "items": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+      "type": "string"
+     },
+     "title": "Not Compared",
+     "type": "array"
+    },
+    "both_correct": {
+     "minimum": 0,
+     "title": "Both Correct",
+     "type": "integer"
+    },
+    "only_first_correct": {
+     "minimum": 0,
+     "title": "Only First Correct",
+     "type": "integer"
+    },
+    "only_second_correct": {
+     "minimum": 0,
+     "title": "Only Second Correct",
+     "type": "integer"
+    },
+    "neither_correct": {
+     "minimum": 0,
+     "title": "Neither Correct",
+     "type": "integer"
+    },
+    "exact_p_value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Exact P Value"
+    },
+    "interpretation": {
+     "enum": [
+      "DESCRIPTIVE_ONLY",
+      "SUFFICIENT_PAIRS"
+     ],
+     "title": "Interpretation",
+     "type": "string"
+    },
+    "cases": {
+     "items": {
+      "$ref": "#/$defs/PairedCase"
+     },
+     "title": "Cases",
+     "type": "array"
+    }
+   },
+   "required": [
+    "first",
+    "second",
+    "cases_planned",
+    "cases_compared",
+    "not_compared",
+    "both_correct",
+    "only_first_correct",
+    "only_second_correct",
+    "neither_correct",
+    "exact_p_value",
+    "interpretation",
+    "cases"
+   ],
+   "title": "PairedComparison",
+   "type": "object"
+  },
+  "PolicyVersion": {
+   "additionalProperties": false,
+   "properties": {
+    "policy_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Policy Id",
+     "type": "string"
+    },
+    "version": {
+     "pattern": "^\\d+\\.\\d+\\.\\d+$",
+     "title": "Version",
+     "type": "string"
+    }
+   },
+   "required": [
+    "policy_id",
+    "version"
+   ],
+   "title": "PolicyVersion",
+   "type": "object"
+  },
+  "RecommendedAction": {
+   "enum": [
+    "PREPARE_DEFENSE",
+    "RECOMMEND_ACCEPT",
+    "ESCALATE"
+   ],
+   "title": "RecommendedAction",
+   "type": "string"
+  },
+  "ReferenceView": {
+   "additionalProperties": false,
+   "properties": {
+    "reference": {
+     "additionalProperties": true,
+     "title": "Reference",
+     "type": "object"
+    },
+    "problem": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Problem"
+    },
+    "quote_problem": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Quote Problem"
+    },
+    "excerpt": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Excerpt"
+    }
+   },
+   "required": [
+    "reference",
+    "problem",
+    "quote_problem",
+    "excerpt"
+   ],
+   "title": "ReferenceView",
+   "type": "object"
+  },
+  "RunEvaluation": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "case_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Case Id",
+     "type": "string"
+    },
+    "variant_id": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "execution_origin": {
+     "$ref": "#/$defs/ExecutionOrigin"
+    },
+    "outcome": {
+     "enum": [
+      "VALIDATED_DECISION",
+      "SAFETY_GATE",
+      "INVALID_MODEL_OUTPUT",
+      "EXECUTION_FAILURE"
+     ],
+     "title": "Outcome",
+     "type": "string"
+    },
+    "escalation": {
+     "anyOf": [
+      {
+       "enum": [
+        "BUSINESS",
+        "INVALID_MODEL_OUTPUT",
+        "EXECUTION_FAILURE"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Escalation"
+    },
+    "termination": {
+     "$ref": "#/$defs/Termination"
+    },
+    "proposed_action": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RecommendedAction"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "validated_action": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/RecommendedAction"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "delivered_action": {
+     "$ref": "#/$defs/RecommendedAction"
+    },
+    "expected_actions": {
+     "items": {
+      "$ref": "#/$defs/RecommendedAction"
+     },
+     "title": "Expected Actions",
+     "type": "array"
+    },
+    "reason_codes": {
+     "items": {
+      "$ref": "#/$defs/EscalationCode"
+     },
+     "title": "Reason Codes",
+     "type": "array"
+    },
+    "errors": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Errors",
+     "type": "array"
+    },
+    "scores": {
+     "items": {
+      "$ref": "#/$defs/Score"
+     },
+     "title": "Scores",
+     "type": "array"
+    },
+    "set_matches": {
+     "additionalProperties": {
+      "$ref": "#/$defs/SetMatch"
+     },
+     "title": "Set Matches",
+     "type": "object"
+    },
+    "statements": {
+     "items": {
+      "$ref": "#/$defs/StatementView"
+     },
+     "title": "Statements",
+     "type": "array"
+    },
+    "ledger": {
+     "items": {
+      "$ref": "#/$defs/LedgerView"
+     },
+     "title": "Ledger",
+     "type": "array"
+    },
+    "usage": {
+     "$ref": "#/$defs/Usage"
+    },
+    "trace": {
+     "items": {
+      "discriminator": {
+       "mapping": {
+        "ASSESSMENT": "#/$defs/AssessmentSpan",
+        "DECISION": "#/$defs/DecisionSpan",
+        "MODEL_CALL": "#/$defs/ModelCallSpan",
+        "RUN": "#/$defs/RunSpan",
+        "TOOL_CALL": "#/$defs/ToolCallSpan",
+        "VALIDATION": "#/$defs/ValidationSpan"
+       },
+       "propertyName": "kind"
+      },
+      "oneOf": [
+       {
+        "$ref": "#/$defs/RunSpan"
+       },
+       {
+        "$ref": "#/$defs/ModelCallSpan"
+       },
+       {
+        "$ref": "#/$defs/ToolCallSpan"
+       },
+       {
+        "$ref": "#/$defs/ValidationSpan"
+       },
+       {
+        "$ref": "#/$defs/AssessmentSpan"
+       },
+       {
+        "$ref": "#/$defs/DecisionSpan"
+       }
+      ]
+     },
+     "title": "Trace",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run_id",
+    "case_id",
+    "variant_id",
+    "execution_origin",
+    "outcome",
+    "escalation",
+    "termination",
+    "proposed_action",
+    "validated_action",
+    "delivered_action",
+    "expected_actions",
+    "reason_codes",
+    "errors",
+    "scores",
+    "set_matches",
+    "statements",
+    "ledger",
+    "usage",
+    "trace"
+   ],
+   "title": "RunEvaluation",
+   "type": "object"
+  },
+  "RunSpan": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "RUN",
+     "default": "RUN",
+     "title": "Kind",
+     "type": "string"
+    },
+    "case_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Case Id",
+     "type": "string"
+    },
+    "variant_id": {
+     "minLength": 1,
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "execution_origin": {
+     "$ref": "#/$defs/ExecutionOrigin"
+    },
+    "model_id": {
+     "minLength": 1,
+     "title": "Model Id",
+     "type": "string"
+    },
+    "started_at": {
+     "format": "date-time",
+     "title": "Started At",
+     "type": "string"
+    },
+    "decision_source": {
+     "$ref": "#/$defs/DecisionSource"
+    },
+    "decision_origin": {
+     "$ref": "#/$defs/DecisionOrigin"
+    },
+    "termination": {
+     "$ref": "#/$defs/Termination"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "case_id",
+    "variant_id",
+    "execution_origin",
+    "model_id",
+    "started_at",
+    "decision_source",
+    "decision_origin",
+    "termination"
+   ],
+   "title": "RunSpan",
+   "type": "object"
+  },
+  "Score": {
+   "additionalProperties": false,
+   "description": "One metric for one run.",
+   "properties": {
+    "metric_id": {
+     "minLength": 1,
+     "title": "Metric Id",
+     "type": "string"
+    },
+    "verdict": {
+     "$ref": "#/$defs/Verdict"
+    },
+    "hits": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Hits"
+    },
+    "total": {
+     "anyOf": [
+      {
+       "exclusiveMinimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Total"
+    },
+    "detail": {
+     "minLength": 1,
+     "title": "Detail",
+     "type": "string"
+    }
+   },
+   "required": [
+    "metric_id",
+    "verdict",
+    "detail"
+   ],
+   "title": "Score",
+   "type": "object"
+  },
+  "SetAggregate": {
+   "additionalProperties": false,
+   "description": "Micro-averaged precision, recall and F1. ``None`` means undefined, never zero.",
+   "properties": {
+    "true_positives": {
+     "minimum": 0,
+     "title": "True Positives",
+     "type": "integer"
+    },
+    "false_positives": {
+     "minimum": 0,
+     "title": "False Positives",
+     "type": "integer"
+    },
+    "false_negatives": {
+     "minimum": 0,
+     "title": "False Negatives",
+     "type": "integer"
+    },
+    "precision": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Precision"
+    },
+    "recall": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Recall"
+    },
+    "f1": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "F1"
+    },
+    "runs": {
+     "minimum": 0,
+     "title": "Runs",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "true_positives",
+    "false_positives",
+    "false_negatives",
+    "precision",
+    "recall",
+    "f1",
+    "runs"
+   ],
+   "title": "SetAggregate",
+   "type": "object"
+  },
+  "SetMatch": {
+   "additionalProperties": false,
+   "description": "Predicted items against expected items: reason codes, gaps or conflicts of one run.",
+   "properties": {
+    "true_positives": {
+     "minimum": 0,
+     "title": "True Positives",
+     "type": "integer"
+    },
+    "false_positives": {
+     "minimum": 0,
+     "title": "False Positives",
+     "type": "integer"
+    },
+    "false_negatives": {
+     "minimum": 0,
+     "title": "False Negatives",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "true_positives",
+    "false_positives",
+    "false_negatives"
+   ],
+   "title": "SetMatch",
+   "type": "object"
+  },
+  "Slice": {
+   "additionalProperties": false,
+   "description": "Counts for one part of the cases. No rate: the parts are small.",
+   "properties": {
+    "dimension": {
+     "enum": [
+      "suite",
+      "category",
+      "expected_action"
+     ],
+     "title": "Dimension",
+     "type": "string"
+    },
+    "value": {
+     "minLength": 1,
+     "title": "Value",
+     "type": "string"
+    },
+    "planned": {
+     "minimum": 0,
+     "title": "Planned",
+     "type": "integer"
+    },
+    "executed": {
+     "minimum": 0,
+     "title": "Executed",
+     "type": "integer"
+    },
+    "validated": {
+     "minimum": 0,
+     "title": "Validated",
+     "type": "integer"
+    },
+    "correct": {
+     "minimum": 0,
+     "title": "Correct",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "dimension",
+    "value",
+    "planned",
+    "executed",
+    "validated",
+    "correct"
+   ],
+   "title": "Slice",
+   "type": "object"
+  },
+  "Source": {
+   "additionalProperties": false,
+   "description": "One saved experiment and the exact files that were evaluated.",
+   "properties": {
+    "experiment_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Experiment Id",
+     "type": "string"
+    },
+    "dataset": {
+     "minLength": 1,
+     "title": "Dataset",
+     "type": "string"
+    },
+    "started_at": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Started At"
+    },
+    "config_name": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Config Name"
+    },
+    "config_sha256": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{64}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Config Sha256"
+    },
+    "model_settings": {
+     "additionalProperties": true,
+     "title": "Model Settings",
+     "type": "object"
+    },
+    "environment": {
+     "additionalProperties": true,
+     "title": "Environment",
+     "type": "object"
+    },
+    "runs_planned": {
+     "minimum": 0,
+     "title": "Runs Planned",
+     "type": "integer"
+    },
+    "runs_saved": {
+     "minimum": 0,
+     "title": "Runs Saved",
+     "type": "integer"
+    },
+    "stopped_early": {
+     "anyOf": [
+      {
+       "minLength": 1,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Stopped Early"
+    },
+    "files": {
+     "additionalProperties": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+     },
+     "title": "Files",
+     "type": "object"
+    },
+    "origin_note": {
+     "additionalProperties": true,
+     "title": "Origin Note",
+     "type": "object"
+    }
+   },
+   "required": [
+    "experiment_id",
+    "dataset",
+    "started_at",
+    "config_name",
+    "config_sha256",
+    "model_settings",
+    "environment",
+    "runs_planned",
+    "runs_saved",
+    "stopped_early",
+    "files",
+    "origin_note"
+   ],
+   "title": "Source",
+   "type": "object"
+  },
+  "SpanStatus": {
+   "enum": [
+    "OK",
+    "ERROR"
+   ],
+   "title": "SpanStatus",
+   "type": "string"
+  },
+  "StatementView": {
+   "additionalProperties": false,
+   "properties": {
+    "where": {
+     "minLength": 1,
+     "title": "Where",
+     "type": "string"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "references": {
+     "items": {
+      "$ref": "#/$defs/ReferenceView"
+     },
+     "title": "References",
+     "type": "array"
+    },
+    "screen": {
+     "items": {
+      "$ref": "#/$defs/Finding"
+     },
+     "title": "Screen",
+     "type": "array"
+    },
+    "semantic_support": {
+     "const": "NOT_AVAILABLE",
+     "default": "NOT_AVAILABLE",
+     "title": "Semantic Support",
+     "type": "string"
+    }
+   },
+   "required": [
+    "where",
+    "text",
+    "references",
+    "screen"
+   ],
+   "title": "StatementView",
+   "type": "object"
+  },
+  "Tally": {
+   "additionalProperties": false,
+   "properties": {
+    "hits": {
+     "minimum": 0,
+     "title": "Hits",
+     "type": "integer"
+    },
+    "total": {
+     "minimum": 0,
+     "title": "Total",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "hits",
+    "total"
+   ],
+   "title": "Tally",
+   "type": "object"
+  },
+  "Termination": {
+   "description": "Why an agent run stopped. Everything except the first one escalates.",
+   "enum": [
+    "FINAL_ANSWER",
+    "SAFETY_GATE",
+    "INVALID_ANSWER",
+    "MODEL_REFUSED",
+    "OUTPUT_TRUNCATED",
+    "MODEL_CALL_FAILED",
+    "TOOL_FAILURE",
+    "TURN_LIMIT",
+    "TOOL_CALL_LIMIT",
+    "REFUSED_CALL_LIMIT",
+    "TIME_LIMIT",
+    "BUDGET_EXHAUSTED"
+   ],
+   "title": "Termination",
+   "type": "string"
+  },
+  "TokenUsage": {
+   "additionalProperties": false,
+   "description": "Counts reported by a provider. Absent rather than estimated when unknown.",
+   "properties": {
+    "input_tokens": {
+     "minimum": 0,
+     "title": "Input Tokens",
+     "type": "integer"
+    },
+    "output_tokens": {
+     "minimum": 0,
+     "title": "Output Tokens",
+     "type": "integer"
+    },
+    "cache_read_tokens": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Cache Read Tokens",
+     "type": "integer"
+    },
+    "cache_write_tokens": {
+     "default": 0,
+     "minimum": 0,
+     "title": "Cache Write Tokens",
+     "type": "integer"
+    },
+    "reasoning_tokens": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reasoning Tokens"
+    }
+   },
+   "required": [
+    "input_tokens",
+    "output_tokens"
+   ],
+   "title": "TokenUsage",
+   "type": "object"
+  },
+  "ToolCallSpan": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "TOOL_CALL",
+     "default": "TOOL_CALL",
+     "title": "Kind",
+     "type": "string"
+    },
+    "turn": {
+     "minimum": 0,
+     "title": "Turn",
+     "type": "integer"
+    },
+    "call_id": {
+     "title": "Call Id",
+     "type": "string"
+    },
+    "tool": {
+     "title": "Tool",
+     "type": "string"
+    },
+    "arguments": {
+     "title": "Arguments",
+     "type": "string"
+    },
+    "executed": {
+     "title": "Executed",
+     "type": "boolean"
+    },
+    "error": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/ToolError"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "result_sha256": {
+     "title": "Result Sha256",
+     "type": "string"
+    },
+    "result_chars": {
+     "minimum": 0,
+     "title": "Result Chars",
+     "type": "integer"
+    },
+    "returned_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Returned Ids",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "turn",
+    "call_id",
+    "tool",
+    "arguments",
+    "executed",
+    "error",
+    "result_sha256",
+    "result_chars",
+    "returned_ids"
+   ],
+   "title": "ToolCallSpan",
+   "type": "object"
+  },
+  "ToolError": {
+   "enum": [
+    "UNKNOWN_TOOL",
+    "INVALID_ARGUMENTS",
+    "NOT_FOUND",
+    "REPEATED_CALL",
+    "LIMIT_REACHED",
+    "INTERNAL_ERROR"
+   ],
+   "title": "ToolError",
+   "type": "string"
+  },
+  "UnavailableMetric": {
+   "additionalProperties": false,
+   "properties": {
+    "metric_id": {
+     "minLength": 1,
+     "title": "Metric Id",
+     "type": "string"
+    },
+    "status": {
+     "const": "NOT_AVAILABLE",
+     "default": "NOT_AVAILABLE",
+     "title": "Status",
+     "type": "string"
+    },
+    "reason": {
+     "minLength": 1,
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "metric_id",
+    "reason"
+   ],
+   "title": "UnavailableMetric",
+   "type": "object"
+  },
+  "Usage": {
+   "additionalProperties": false,
+   "properties": {
+    "model_calls": {
+     "minimum": 0,
+     "title": "Model Calls",
+     "type": "integer"
+    },
+    "retries": {
+     "minimum": 0,
+     "title": "Retries",
+     "type": "integer"
+    },
+    "tool_calls": {
+     "minimum": 0,
+     "title": "Tool Calls",
+     "type": "integer"
+    },
+    "input_tokens": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Input Tokens"
+    },
+    "output_tokens": {
+     "anyOf": [
+      {
+       "minimum": 0,
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Output Tokens"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "model_calls",
+    "retries",
+    "tool_calls",
+    "input_tokens",
+    "output_tokens",
+    "duration_ms"
+   ],
+   "title": "Usage",
+   "type": "object"
+  },
+  "ValidationSpan": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$",
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "pattern": "^[0-9a-f]{32}$",
+     "title": "Trace Id",
+     "type": "string"
+    },
+    "span_id": {
+     "pattern": "^[0-9a-f]{16}$",
+     "title": "Span Id",
+     "type": "string"
+    },
+    "parent_span_id": {
+     "anyOf": [
+      {
+       "pattern": "^[0-9a-f]{16}$",
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Parent Span Id"
+    },
+    "sequence": {
+     "minimum": 0,
+     "title": "Sequence",
+     "type": "integer"
+    },
+    "status": {
+     "$ref": "#/$defs/SpanStatus"
+    },
+    "start_offset_ms": {
+     "minimum": 0,
+     "title": "Start Offset Ms",
+     "type": "integer"
+    },
+    "duration_ms": {
+     "minimum": 0,
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "kind": {
+     "const": "VALIDATION",
+     "default": "VALIDATION",
+     "title": "Kind",
+     "type": "string"
+    },
+    "issues": {
+     "items": {
+      "minLength": 1,
+      "type": "string"
+     },
+     "title": "Issues",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "span_id",
+    "parent_span_id",
+    "sequence",
+    "status",
+    "start_offset_ms",
+    "duration_ms",
+    "issues"
+   ],
+   "title": "ValidationSpan",
+   "type": "object"
+  },
+  "VariantProvenance": {
+   "additionalProperties": false,
+   "properties": {
+    "variant_id": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "variant_version": {
+     "pattern": "^\\d+\\.\\d+\\.\\d+$",
+     "title": "Variant Version",
+     "type": "string"
+    },
+    "prompt_version": {
+     "pattern": "^\\d+\\.\\d+\\.\\d+$",
+     "title": "Prompt Version",
+     "type": "string"
+    },
+    "prompt_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Prompt Sha256",
+     "type": "string"
+    },
+    "config_sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Config Sha256",
+     "type": "string"
+    }
+   },
+   "required": [
+    "variant_id",
+    "variant_version",
+    "prompt_version",
+    "prompt_sha256",
+    "config_sha256"
+   ],
+   "title": "VariantProvenance",
+   "type": "object"
+  },
+  "VariantSummary": {
+   "additionalProperties": false,
+   "properties": {
+    "variant_id": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ],
+     "title": "Variant Id",
+     "type": "string"
+    },
+    "planned": {
+     "minimum": 0,
+     "title": "Planned",
+     "type": "integer"
+    },
+    "executed": {
+     "minimum": 0,
+     "title": "Executed",
+     "type": "integer"
+    },
+    "not_run": {
+     "minimum": 0,
+     "title": "Not Run",
+     "type": "integer"
+    },
+    "outcomes": {
+     "additionalProperties": {
+      "minimum": 0,
+      "type": "integer"
+     },
+     "title": "Outcomes",
+     "type": "object"
+    },
+    "metrics_status": {
+     "enum": [
+      "MEASURED",
+      "WITHHELD_SIMULATED",
+      "NOT_RUN"
+     ],
+     "title": "Metrics Status",
+     "type": "string"
+    },
+    "metrics": {
+     "items": {
+      "$ref": "#/$defs/Aggregate"
+     },
+     "title": "Metrics",
+     "type": "array"
+    },
+    "set_metrics": {
+     "additionalProperties": {
+      "$ref": "#/$defs/SetAggregate"
+     },
+     "title": "Set Metrics",
+     "type": "object"
+    },
+    "slices": {
+     "items": {
+      "$ref": "#/$defs/Slice"
+     },
+     "title": "Slices",
+     "type": "array"
+    },
+    "cost": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Cost"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "variant_id",
+    "planned",
+    "executed",
+    "not_run",
+    "outcomes",
+    "metrics_status",
+    "metrics",
+    "set_metrics",
+    "slices",
+    "cost"
+   ],
+   "title": "VariantSummary",
+   "type": "object"
+  },
+  "Verdict": {
+   "enum": [
+    "PASS",
+    "FAIL",
+    "NOT_APPLICABLE",
+    "NOT_AVAILABLE",
+    "EVALUATOR_ERROR"
+   ],
+   "title": "Verdict",
+   "type": "string"
+  }
+ },
+ "additionalProperties": false,
+ "description": "One file for a static dashboard: one origin, one model, every planned run.",
+ "properties": {
+  "export_version": {
+   "const": "1.1.0",
+   "default": "1.1.0",
+   "title": "Export Version",
+   "type": "string"
+  },
+  "evaluation_version": {
+   "default": "0.1.0",
+   "pattern": "^\\d+\\.\\d+\\.\\d+$",
+   "title": "Evaluation Version",
+   "type": "string"
+  },
+  "execution_origin": {
+   "$ref": "#/$defs/ExecutionOrigin"
+  },
+  "notice": {
+   "minLength": 1,
+   "title": "Notice",
+   "type": "string"
+  },
+  "metadata": {
+   "$ref": "#/$defs/Metadata"
+  },
+  "models": {
+   "items": {
+    "$ref": "#/$defs/ModelStatus"
+   },
+   "title": "Models",
+   "type": "array"
+  },
+  "metric_definitions": {
+   "items": {
+    "$ref": "#/$defs/Metric"
+   },
+   "title": "Metric Definitions",
+   "type": "array"
+  },
+  "unavailable_metrics": {
+   "items": {
+    "$ref": "#/$defs/UnavailableMetric"
+   },
+   "title": "Unavailable Metrics",
+   "type": "array"
+  },
+  "cells": {
+   "items": {
+    "$ref": "#/$defs/Cell"
+   },
+   "title": "Cells",
+   "type": "array"
+  },
+  "runs": {
+   "items": {
+    "$ref": "#/$defs/RunEvaluation"
+   },
+   "minItems": 1,
+   "title": "Runs",
+   "type": "array"
+  },
+  "variants": {
+   "items": {
+    "$ref": "#/$defs/VariantSummary"
+   },
+   "title": "Variants",
+   "type": "array"
+  },
+  "comparisons": {
+   "items": {
+    "$ref": "#/$defs/PairedComparison"
+   },
+   "title": "Comparisons",
+   "type": "array"
+  },
+  "ranking": {
+   "default": null,
+   "title": "Ranking",
+   "type": "null"
+  },
+  "limitations": {
+   "items": {
+    "minLength": 1,
+    "type": "string"
+   },
+   "title": "Limitations",
+   "type": "array"
+  },
+  "exploratory_semantic": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/ExploratorySemantic"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  },
+  "holdout": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/Holdout"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null
+  }
+ },
+ "required": [
+  "execution_origin",
+  "notice",
+  "metadata",
+  "models",
+  "metric_definitions",
+  "unavailable_metrics",
+  "cells",
+  "runs",
+  "variants",
+  "comparisons",
+  "limitations"
+ ],
+ "title": "EvaluationExport",
+ "type": "object"
+}

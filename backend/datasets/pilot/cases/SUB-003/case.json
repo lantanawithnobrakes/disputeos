@@ -1,0 +1,134 @@
+{
+  "snapshot_at": "2026-10-26T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-003",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "I asked your support to cancel before the yearly renewal and was charged anyway.",
+    "transaction_id": "TXN-6190C",
+    "disputed_amount_minor": 11900,
+    "currency": "EUR",
+    "opened_at": "2026-10-22T15:00:00Z",
+    "response_due_at": "2026-11-07T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "PEV-6190-1",
+      "transaction_id": "TXN-6190C",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 11900,
+      "currency": "EUR",
+      "occurred_at": "2026-10-15T08:00:00Z",
+      "related_event_id": null,
+      "source_id": "EVD-6190-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "PEV-6190-2",
+      "transaction_id": "TXN-6190C",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 11900,
+      "currency": "EUR",
+      "occurred_at": "2026-10-15T08:00:03Z",
+      "related_event_id": "PEV-6190-1",
+      "source_id": "EVD-6190-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "PEV-6190-3",
+      "transaction_id": "TXN-6190C",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 11900,
+      "currency": "EUR",
+      "occurred_at": "2026-10-16T02:00:00Z",
+      "related_event_id": "PEV-6190-2",
+      "source_id": "EVD-6190-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "BEV-6190-1",
+      "subscription_id": "SUB-6190",
+      "event_type": "STARTED",
+      "occurred_at": "2025-10-15T08:00:00Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-6190-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "BEV-6190-2",
+      "subscription_id": "SUB-6190",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-10-12T10:02:00Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-6190-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "event_id": "BEV-6190-3",
+      "subscription_id": "SUB-6190",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-10-15T08:00:00Z",
+      "terms_version": null,
+      "transaction_id": "TXN-6190C",
+      "period_start": "2026-10-15T08:00:00Z",
+      "period_end": "2027-10-15T08:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-6190-1"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "evidence_id": "EVD-6190-1",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription history export",
+      "locator": "documents/subscription_history.md",
+      "sha256": "b9a42774eb7f9701704beb10b0dc3352171a37169b61f1121fde8a593da75a90",
+      "created_at": "2026-10-26T08:10:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "evidence_id": "EVD-6190-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "8d1f4b14107adfdbfc1d9f2c962894465585ad9ef9304442c06e62be3ad97a47",
+      "created_at": "2026-10-26T08:15:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-003",
+      "evidence_id": "EVD-6190-3",
+      "document_type": "SUPPORT_TRANSCRIPT",
+      "title": "Support chat transcript",
+      "locator": "documents/support_chat.md",
+      "sha256": "84ea82caecfee0630a8ff78136a511dc1750458443854bc08497e5ca630a6e33",
+      "created_at": "2026-10-26T08:20:00Z"
+    }
+  ]
+}

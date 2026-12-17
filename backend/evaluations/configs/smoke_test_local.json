@@ -1,0 +1,68 @@
+{
+  "name": "smoke-test-local",
+  "dataset": "pilot",
+  "tenant_id": "tenant_demo_shop",
+  "case_ids": [
+    "PNR-002",
+    "DUP-001",
+    "SUB-001"
+  ],
+  "llm": {
+    "provider": "ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "server_version": "0.40.22",
+    "model": "qwen3.5:4b-q4_K_M",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "quantization": "Q4_K_M",
+    "num_ctx": 16384,
+    "think": false,
+    "temperature": 0,
+    "seed": 7,
+    "presence_penalty": 0,
+    "keep_alive": "15m"
+  },
+  "max_experiment_tokens": 2000000,
+  "max_experiment_calls": 90,
+  "variants": [
+    {
+      "variant_id": "A",
+      "variant_version": "0.2.0",
+      "prompt_version": "0.3.1",
+      "max_attempts": 2,
+      "timeout_s": 600,
+      "retry_delay_s": 5,
+      "max_packet_chars": 60000,
+      "max_output_tokens": 3072
+    },
+    {
+      "variant_id": "B",
+      "variant_version": "0.1.0",
+      "prompt_version": "0.3.1",
+      "max_attempts": 2,
+      "timeout_s": 600,
+      "retry_delay_s": 5,
+      "max_output_tokens": 3072,
+      "max_turns": 10,
+      "max_model_calls": 14,
+      "max_tool_calls": 24,
+      "max_refused_calls": 3,
+      "max_run_tokens": 400000,
+      "max_run_s": 1800
+    },
+    {
+      "variant_id": "C",
+      "variant_version": "0.1.0",
+      "prompt_version": "0.3.1",
+      "max_attempts": 2,
+      "timeout_s": 600,
+      "retry_delay_s": 5,
+      "max_output_tokens": 3072,
+      "max_turns": 10,
+      "max_model_calls": 14,
+      "max_tool_calls": 32,
+      "max_refused_calls": 3,
+      "max_run_tokens": 400000,
+      "max_run_s": 1800
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "snapshot_at": "2026-12-03T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "DUP-003",
+    "category": "DUPLICATE_PAYMENT",
+    "claim_text": "I was billed twice for the same candle set on the same day.",
+    "transaction_id": "TXN-5311A",
+    "disputed_amount_minor": 4500,
+    "currency": "USD",
+    "opened_at": "2026-12-01T09:20:00Z",
+    "response_due_at": "2026-12-15T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "order_id": "ORD-5307",
+      "customer_token": "CUST-2604",
+      "item_summary": "1 x scented candle set",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "ordered_at": "2026-11-18T09:14:20Z",
+      "promised_delivery_by": "2026-11-25T23:59:59Z",
+      "delivery_address_token": "ADDR-C03",
+      "source_id": "EVD-5307-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "order_id": "ORD-5311",
+      "customer_token": "CUST-2604",
+      "item_summary": "1 x scented candle set, gift wrapped",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "ordered_at": "2026-11-18T12:40:33Z",
+      "promised_delivery_by": "2026-11-25T23:59:59Z",
+      "delivery_address_token": "ADDR-C91",
+      "source_id": "EVD-5307-2"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-1",
+      "transaction_id": "TXN-5307A",
+      "order_id": "ORD-5307",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-18T09:14:31Z",
+      "related_event_id": null,
+      "source_id": "EVD-5307-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-2",
+      "transaction_id": "TXN-5307A",
+      "order_id": "ORD-5307",
+      "event_type": "CAPTURE",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-18T15:00:00Z",
+      "related_event_id": "PEV-5307-1",
+      "source_id": "EVD-5307-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-3",
+      "transaction_id": "TXN-5307A",
+      "order_id": "ORD-5307",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-20T02:00:00Z",
+      "related_event_id": "PEV-5307-2",
+      "source_id": "EVD-5307-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-4",
+      "transaction_id": "TXN-5311A",
+      "order_id": "ORD-5311",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-18T12:40:45Z",
+      "related_event_id": null,
+      "source_id": "EVD-5307-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-5",
+      "transaction_id": "TXN-5311A",
+      "order_id": "ORD-5311",
+      "event_type": "CAPTURE",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-18T15:00:00Z",
+      "related_event_id": "PEV-5307-4",
+      "source_id": "EVD-5307-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "PEV-5307-6",
+      "transaction_id": "TXN-5311A",
+      "order_id": "ORD-5311",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 4500,
+      "currency": "USD",
+      "occurred_at": "2026-11-20T02:00:00Z",
+      "related_event_id": "PEV-5307-5",
+      "source_id": "EVD-5307-3"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "SEV-5307-1",
+      "shipment_id": "SHP-5307",
+      "order_id": "ORD-5307",
+      "event_type": "DELIVERED",
+      "occurred_at": "2026-11-21T10:05:12Z",
+      "address_token": "ADDR-C03",
+      "source_id": "EVD-5307-5"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "event_id": "SEV-5307-2",
+      "shipment_id": "SHP-5311",
+      "order_id": "ORD-5311",
+      "event_type": "DELIVERED",
+      "occurred_at": "2026-11-22T17:31:50Z",
+      "address_token": "ADDR-C91",
+      "source_id": "EVD-5307-5"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "evidence_id": "EVD-5307-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation, first order",
+      "locator": "documents/order_confirmation_5307.md",
+      "sha256": "054bd42788cf9df8e072b30b38d077549c7ab57f3896bf0ee55ed9d918c113c1",
+      "created_at": "2026-11-18T09:15:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "evidence_id": "EVD-5307-2",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation, second order",
+      "locator": "documents/order_confirmation_5311.md",
+      "sha256": "390fc30bd5911108ab4cb82b519effb61200f3e9c69d03a64eec9af08fa61397",
+      "created_at": "2026-11-18T12:41:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "evidence_id": "EVD-5307-3",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "828d5246a9cd905c92be50c0b442a5722ad3b685f07b09928d68e135acd6ff90",
+      "created_at": "2026-12-03T08:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "evidence_id": "EVD-5307-4",
+      "document_type": "CHECKOUT_LOG",
+      "title": "Checkout service log",
+      "locator": "documents/checkout_log.md",
+      "sha256": "1089179bee996f91678857a1146111e0fa89f424cf6ee6a95c34eff7708ed1f4",
+      "created_at": "2026-12-02T15:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-003",
+      "evidence_id": "EVD-5307-5",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/carrier_tracking.md",
+      "sha256": "c627d504c99af30f501f9b6524ad5934572ca21cee424e65ddb26c7a2b82ef8e",
+      "created_at": "2026-12-02T15:30:00Z"
+    }
+  ]
+}

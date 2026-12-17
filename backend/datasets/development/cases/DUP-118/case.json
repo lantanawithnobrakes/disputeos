@@ -1,0 +1,154 @@
+{
+  "snapshot_at": "2026-04-10T13:15:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "DUP-118",
+    "category": "DUPLICATE_PAYMENT",
+    "claim_text": "They took 450 euros twice for one table.",
+    "transaction_id": "TXN-8233B",
+    "disputed_amount_minor": 45000,
+    "currency": "EUR",
+    "opened_at": "2026-04-09T13:15:15Z",
+    "response_due_at": "2026-04-23T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "order_id": "ORD-8233",
+      "customer_token": "CUST-8233",
+      "item_summary": "1 x oak dining table, made to order",
+      "amount_minor": 90000,
+      "currency": "EUR",
+      "ordered_at": "2026-03-14T10:12:55Z",
+      "promised_delivery_by": "2026-04-11T23:59:59Z",
+      "delivery_address_token": "ADDR-R53",
+      "source_id": "EVD-8233-2"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-1",
+      "transaction_id": "TXN-8233A",
+      "order_id": "ORD-8233",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-03-14T10:13:28Z",
+      "related_event_id": null,
+      "source_id": "EVD-8233-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-2",
+      "transaction_id": "TXN-8233A",
+      "order_id": "ORD-8233",
+      "event_type": "CAPTURE",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-03-14T10:13:38Z",
+      "related_event_id": "PEV-8233-1",
+      "source_id": "EVD-8233-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-3",
+      "transaction_id": "TXN-8233A",
+      "order_id": "ORD-8233",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-03-16T02:15:00Z",
+      "related_event_id": "PEV-8233-2",
+      "source_id": "EVD-8233-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-4",
+      "transaction_id": "TXN-8233B",
+      "order_id": "ORD-8233",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-04-04T09:00:37Z",
+      "related_event_id": null,
+      "source_id": "EVD-8233-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-5",
+      "transaction_id": "TXN-8233B",
+      "order_id": "ORD-8233",
+      "event_type": "CAPTURE",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-04-04T09:00:39Z",
+      "related_event_id": "PEV-8233-4",
+      "source_id": "EVD-8233-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "event_id": "PEV-8233-6",
+      "transaction_id": "TXN-8233B",
+      "order_id": "ORD-8233",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 45000,
+      "currency": "EUR",
+      "occurred_at": "2026-04-06T02:15:00Z",
+      "related_event_id": "PEV-8233-5",
+      "source_id": "EVD-8233-1"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "evidence_id": "EVD-8233-1",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Transaction history",
+      "locator": "documents/01_payment_ledger.md",
+      "sha256": "74569810ec1ae0bd57074b241597e00fdf13bcfaa7fb5ce6814e7d9a06c936ef",
+      "created_at": "2026-04-10T12:19:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "evidence_id": "EVD-8233-2",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order record",
+      "locator": "documents/02_order_confirmation.md",
+      "sha256": "b6583c923592ab0e1af75ea5223370be21baec0a20059d7f6ce6827b87a020e5",
+      "created_at": "2026-03-14T10:13:35Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "evidence_id": "EVD-8233-3",
+      "document_type": "CHECKOUT_LOG",
+      "title": "Checkout record",
+      "locator": "documents/03_checkout_log.md",
+      "sha256": "33abf61acc0b4a7c9259519c565c1a3c54e95739128ddd6c2840b86057686cd7",
+      "created_at": "2026-03-14T10:15:58Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-118",
+      "evidence_id": "EVD-8233-4",
+      "document_type": "CUSTOMER_MESSAGE",
+      "title": "Payment reminder email",
+      "locator": "documents/04_customer_message.md",
+      "sha256": "4d127b9e80bb93692e463dbee22f4a7cb5351d5ba1aee6d0e46b9bbf8591ebd3",
+      "created_at": "2026-04-01T08:00:23Z"
+    }
+  ]
+}

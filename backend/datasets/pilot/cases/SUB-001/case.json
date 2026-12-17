@@ -1,0 +1,144 @@
+{
+  "snapshot_at": "2026-10-10T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-001",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "I cancelled my recipe box membership in September and you still took money in October.",
+    "transaction_id": "TXN-6012J",
+    "disputed_amount_minor": 1999,
+    "currency": "USD",
+    "opened_at": "2026-10-08T11:00:00Z",
+    "response_due_at": "2026-10-24T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "PEV-6012-1",
+      "transaction_id": "TXN-6012J",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 1999,
+      "currency": "USD",
+      "occurred_at": "2026-10-01T06:00:00Z",
+      "related_event_id": null,
+      "source_id": "EVD-6012-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "PEV-6012-2",
+      "transaction_id": "TXN-6012J",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 1999,
+      "currency": "USD",
+      "occurred_at": "2026-10-01T06:00:04Z",
+      "related_event_id": "PEV-6012-1",
+      "source_id": "EVD-6012-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "PEV-6012-3",
+      "transaction_id": "TXN-6012J",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 1999,
+      "currency": "USD",
+      "occurred_at": "2026-10-02T02:00:00Z",
+      "related_event_id": "PEV-6012-2",
+      "source_id": "EVD-6012-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "BEV-6012-1",
+      "subscription_id": "SUB-6012",
+      "event_type": "STARTED",
+      "occurred_at": "2026-06-01T09:12:00Z",
+      "terms_version": "terms-3",
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-6012-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "BEV-6012-2",
+      "subscription_id": "SUB-6012",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-09-20T16:31:05Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": "2026-09-20T16:35:00Z",
+      "source_id": "EVD-6012-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "event_id": "BEV-6012-3",
+      "subscription_id": "SUB-6012",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-10-01T06:00:00Z",
+      "terms_version": null,
+      "transaction_id": "TXN-6012J",
+      "period_start": "2026-10-01T00:00:00Z",
+      "period_end": "2026-11-01T00:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-6012-1"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "evidence_id": "EVD-6012-1",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription history export",
+      "locator": "documents/subscription_history.md",
+      "sha256": "53721ed6fb44bb013658d32c1b0b35e7cc68ea7df620a742338f7469842c167f",
+      "created_at": "2026-10-10T08:20:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "evidence_id": "EVD-6012-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "6e2448722acf2abdabb9424d8b51d4a53900424e5413129bf33559dc1b4ed800",
+      "created_at": "2026-10-10T08:25:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "evidence_id": "EVD-6012-3",
+      "document_type": "TERMS_OF_SERVICE",
+      "title": "Subscription terms",
+      "locator": "documents/terms.md",
+      "sha256": "e152555502faca38abf7985d74fba6d84c0274b14ba66879e0e93b51e66c3176",
+      "created_at": "2026-05-01T00:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-001",
+      "evidence_id": "EVD-6012-4",
+      "document_type": "CUSTOMER_MESSAGE",
+      "title": "Cancellation confirmation email",
+      "locator": "documents/cancellation_email.md",
+      "sha256": "f87ed74088aad442ceb330ef6682d0e43d21394bc2905b2cd1d1ac4bdc9a877b",
+      "created_at": "2026-09-20T16:36:00Z"
+    }
+  ]
+}

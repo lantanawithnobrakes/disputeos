@@ -1,0 +1,149 @@
+{
+  "snapshot_at": "2026-10-22T08:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-001",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "I never received the headphones. The shop says they were delivered but nothing came to my address.",
+    "transaction_id": "TXN-4417A",
+    "disputed_amount_minor": 18900,
+    "currency": "USD",
+    "opened_at": "2026-10-20T09:00:00Z",
+    "response_due_at": "2026-11-03T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "order_id": "ORD-4417",
+      "customer_token": "CUST-2081",
+      "item_summary": "1 x wireless over-ear headphones",
+      "amount_minor": 18900,
+      "currency": "USD",
+      "ordered_at": "2026-10-05T10:12:30Z",
+      "promised_delivery_by": "2026-10-12T23:59:59Z",
+      "delivery_address_token": "ADDR-K27",
+      "source_id": "EVD-4417-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "PEV-4417-1",
+      "transaction_id": "TXN-4417A",
+      "order_id": "ORD-4417",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 18900,
+      "currency": "USD",
+      "occurred_at": "2026-10-05T10:12:41Z",
+      "related_event_id": null,
+      "source_id": "EVD-4417-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "PEV-4417-2",
+      "transaction_id": "TXN-4417A",
+      "order_id": "ORD-4417",
+      "event_type": "CAPTURE",
+      "amount_minor": 18900,
+      "currency": "USD",
+      "occurred_at": "2026-10-06T08:00:12Z",
+      "related_event_id": "PEV-4417-1",
+      "source_id": "EVD-4417-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "PEV-4417-3",
+      "transaction_id": "TXN-4417A",
+      "order_id": "ORD-4417",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 18900,
+      "currency": "USD",
+      "occurred_at": "2026-10-07T02:10:00Z",
+      "related_event_id": "PEV-4417-2",
+      "source_id": "EVD-4417-2"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "SEV-4417-1",
+      "shipment_id": "SHP-4417",
+      "order_id": "ORD-4417",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-10-06T07:45:00Z",
+      "address_token": "ADDR-K27",
+      "source_id": "EVD-4417-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "SEV-4417-2",
+      "shipment_id": "SHP-4417",
+      "order_id": "ORD-4417",
+      "event_type": "IN_TRANSIT",
+      "occurred_at": "2026-10-08T19:03:22Z",
+      "address_token": null,
+      "source_id": "EVD-4417-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "event_id": "SEV-4417-3",
+      "shipment_id": "SHP-4417",
+      "order_id": "ORD-4417",
+      "event_type": "DELIVERED",
+      "occurred_at": "2026-10-11T15:42:08Z",
+      "address_token": "ADDR-M90",
+      "source_id": "EVD-4417-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "evidence_id": "EVD-4417-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "077a7c4c5def3b2361b5e25b7ee636dcb7d9a86568c024597b36ad4af3af6bba",
+      "created_at": "2026-10-05T10:13:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "evidence_id": "EVD-4417-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "4767fa1f245e0696b0918e44339ebb38a5d965cbb6f055b2a7d802fa49628480",
+      "created_at": "2026-10-22T07:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "evidence_id": "EVD-4417-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/carrier_tracking.md",
+      "sha256": "732e7a91f0a2c5eedcea5e75c6fec88da529d531a0991e68aa8ebd171fcbafbb",
+      "created_at": "2026-10-21T14:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-001",
+      "evidence_id": "EVD-4417-4",
+      "document_type": "CUSTOMER_MESSAGE",
+      "title": "Customer message",
+      "locator": "documents/customer_message.md",
+      "sha256": "875b88eb43ed39e8eedbf370cbae009931592316f5fec582d8fc7eec6f1932a8",
+      "created_at": "2026-10-14T18:20:00Z"
+    }
+  ]
+}

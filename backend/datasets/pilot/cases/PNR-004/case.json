@@ -1,0 +1,138 @@
+{
+  "snapshot_at": "2026-11-14T10:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-004",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "Lamp has not arrived and it is past the delivery date.",
+    "transaction_id": "TXN-4731A",
+    "disputed_amount_minor": 5890,
+    "currency": "USD",
+    "opened_at": "2026-11-12T08:40:00Z",
+    "response_due_at": "2026-11-27T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "order_id": "ORD-4731",
+      "customer_token": "CUST-2307",
+      "item_summary": "1 x adjustable desk lamp",
+      "amount_minor": 5890,
+      "currency": "USD",
+      "ordered_at": "2026-10-29T11:30:05Z",
+      "promised_delivery_by": "2026-11-06T23:59:59Z",
+      "delivery_address_token": "ADDR-F62",
+      "source_id": "EVD-4731-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "event_id": "PEV-4731-1",
+      "transaction_id": "TXN-4731A",
+      "order_id": "ORD-4731",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 5890,
+      "currency": "USD",
+      "occurred_at": "2026-10-29T11:30:19Z",
+      "related_event_id": null,
+      "source_id": "EVD-4731-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "event_id": "PEV-4731-2",
+      "transaction_id": "TXN-4731A",
+      "order_id": "ORD-4731",
+      "event_type": "CAPTURE",
+      "amount_minor": 5890,
+      "currency": "USD",
+      "occurred_at": "2026-10-30T09:00:00Z",
+      "related_event_id": "PEV-4731-1",
+      "source_id": "EVD-4731-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "event_id": "PEV-4731-3",
+      "transaction_id": "TXN-4731A",
+      "order_id": "ORD-4731",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 5890,
+      "currency": "USD",
+      "occurred_at": "2026-10-31T02:05:00Z",
+      "related_event_id": "PEV-4731-2",
+      "source_id": "EVD-4731-2"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "event_id": "SEV-4731-1",
+      "shipment_id": "SHP-4731",
+      "order_id": "ORD-4731",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-10-30T08:35:00Z",
+      "address_token": "ADDR-F62",
+      "source_id": "EVD-4731-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "event_id": "SEV-4731-2",
+      "shipment_id": "SHP-4731",
+      "order_id": "ORD-4731",
+      "event_type": "IN_TRANSIT",
+      "occurred_at": "2026-11-01T22:17:40Z",
+      "address_token": null,
+      "source_id": "EVD-4731-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "evidence_id": "EVD-4731-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "dec5b88e4f41d832705e7c9b71e258651026d6cdcce0ae95e29d645ffb9fee44",
+      "created_at": "2026-10-29T11:31:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "evidence_id": "EVD-4731-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "eaa79857fcd47ee747e12e56332a47d4e47c94cb24a6e9f80468ce4468c0d16a",
+      "created_at": "2026-11-14T09:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "evidence_id": "EVD-4731-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/carrier_tracking.md",
+      "sha256": "b53420e4e009bd499187ce1ea7e91eac41c1049fc4d3e46dae3027253e42ffef",
+      "created_at": "2026-11-14T09:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-004",
+      "evidence_id": "EVD-4731-4",
+      "document_type": "CARRIER_CORRESPONDENCE",
+      "title": "Carrier reply to trace request",
+      "locator": "documents/carrier_reply.md",
+      "sha256": "e6b77a1d6b57a1d89844360f1bf0a7ff8c7c285aa66aa1290ce923012647ab6d",
+      "created_at": "2026-11-13T15:10:00Z"
+    }
+  ]
+}

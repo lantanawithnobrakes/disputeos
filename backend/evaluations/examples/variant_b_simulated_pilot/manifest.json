@@ -1,0 +1,41 @@
+{
+  "experiment_id": "EXP-variant-b-offline-20261216T165805Z",
+  "note": "SIMULATED: a test adapter produced these runs. They are not LLM results and say nothing about accuracy, cost or speed.",
+  "execution_origin": "SIMULATED",
+  "model_id": "fake-deterministic-v1",
+  "started_at": "2026-12-16T16:58:05Z",
+  "config": {
+    "name": "variant-b-offline",
+    "dataset": "pilot",
+    "provider": "fake",
+    "max_experiment_tokens": 8000000,
+    "max_experiment_calls": 200,
+    "variant": {
+      "variant_version": "0.1.0",
+      "prompt_version": "0.3.1",
+      "max_attempts": 2,
+      "timeout_s": 120.0,
+      "retry_delay_s": 0.0,
+      "max_output_tokens": 16000,
+      "max_turns": 10,
+      "max_model_calls": 14,
+      "max_tool_calls": 24,
+      "max_refused_calls": 3,
+      "max_run_tokens": 800000,
+      "max_run_s": 600.0,
+      "variant_id": "B"
+    }
+  },
+  "config_sha256": "06805636d0a61e029795e01480c7ecb8fbbddc673bbeba2903e5dc66c0919cbd",
+  "dataset_sha256": "360470a434dba33c2a0dbbba72f418ce065e279d03dd23076bbd92734e0c7d24",
+  "cases_planned": 12,
+  "cases_run": 12,
+  "runs_planned": 12,
+  "runs_saved": 12,
+  "stopped_early": null,
+  "environment": {
+    "disputeos": "0.6.0",
+    "python": "3.12.2",
+    "pydantic": "2.14.4"
+  }
+}

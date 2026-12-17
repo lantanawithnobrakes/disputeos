@@ -1,0 +1,244 @@
+[
+  {
+    "case_id": "PNR-002",
+    "variant_id": "A",
+    "run_id": "RUN-216ed91bbbee455f",
+    "origin": "REAL_LLM",
+    "execution_status": "INVALID_ANSWER",
+    "outcome": "INVALID_MODEL_OUTPUT",
+    "escalation": "INVALID_MODEL_OUTPUT",
+    "raw_proposed_action": "PREPARE_DEFENSE",
+    "validated_action": null,
+    "final_action": "ESCALATE",
+    "decided_by": "FAIL_SAFE",
+    "reason_codes": [
+      "INVALID_MODEL_OUTPUT"
+    ],
+    "issues": {
+      "business_policy": [],
+      "evidence_or_quotation": [
+        "claims.0.evidence_refs.0: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.0.evidence_refs.1: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.0.evidence_refs.2: Value error, 'quote' is only valid together with 'lines'",
+        "claims.0.evidence_refs: Tuple should have at least 1 item after validation, not 0",
+        "claims.1.evidence_refs.0: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.1.evidence_refs: Tuple should have at least 1 item after validation, not 0",
+        "claims.2.evidence_refs.0: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.2.evidence_refs: Tuple should have at least 1 item after validation, not 0",
+        "claims.3.evidence_refs.0: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.3.evidence_refs.1: Value error, evidence ref needs exactly one of 'field' or 'lines'",
+        "claims.3.evidence_refs: Tuple should have at least 1 item after validation, not 0"
+      ],
+      "wording": [],
+      "other": [
+        "claims: Tuple should have at least 1 item after validation, not 0"
+      ]
+    },
+    "model_calls": 1,
+    "retries": 0,
+    "attempt_errors": [],
+    "tool_calls": [],
+    "input_tokens": 6050,
+    "output_tokens": 1179,
+    "duration_ms": 23607
+  },
+  {
+    "case_id": "PNR-002",
+    "variant_id": "B",
+    "run_id": "RUN-fc8c27d82c364230",
+    "origin": "REAL_LLM",
+    "execution_status": "REFUSED_CALL_LIMIT",
+    "outcome": "EXECUTION_FAILURE",
+    "escalation": "EXECUTION_FAILURE",
+    "raw_proposed_action": null,
+    "validated_action": null,
+    "final_action": "ESCALATE",
+    "decided_by": "FAIL_SAFE",
+    "reason_codes": [
+      "EXECUTION_LIMIT_EXHAUSTED"
+    ],
+    "issues": {
+      "business_policy": [],
+      "evidence_or_quotation": [],
+      "wording": [],
+      "other": [
+        "more than 3 tool calls were refused"
+      ]
+    },
+    "model_calls": 6,
+    "retries": 0,
+    "attempt_errors": [],
+    "tool_calls": [
+      {
+        "tool": "get_case",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_policy",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_payment_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_order_events",
+        "executed": true,
+        "error": "NOT_FOUND"
+      },
+      {
+        "tool": "get_shipment_events",
+        "executed": true,
+        "error": "NOT_FOUND"
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_order_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_shipment_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_case",
+        "executed": false,
+        "error": "REPEATED_CALL"
+      },
+      {
+        "tool": "get_case",
+        "executed": false,
+        "error": "REPEATED_CALL"
+      }
+    ],
+    "input_tokens": 39081,
+    "output_tokens": 377,
+    "duration_ms": 11706
+  },
+  {
+    "case_id": "PNR-002",
+    "variant_id": "C",
+    "run_id": "RUN-b18c4b17fd1a4d7a",
+    "origin": "REAL_LLM",
+    "execution_status": "REFUSED_CALL_LIMIT",
+    "outcome": "EXECUTION_FAILURE",
+    "escalation": "EXECUTION_FAILURE",
+    "raw_proposed_action": null,
+    "validated_action": null,
+    "final_action": "ESCALATE",
+    "decided_by": "FAIL_SAFE",
+    "reason_codes": [
+      "EXECUTION_LIMIT_EXHAUSTED"
+    ],
+    "issues": {
+      "business_policy": [],
+      "evidence_or_quotation": [],
+      "wording": [],
+      "other": [
+        "more than 3 tool calls were refused"
+      ]
+    },
+    "model_calls": 6,
+    "retries": 0,
+    "attempt_errors": [],
+    "tool_calls": [
+      {
+        "tool": "get_case",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_policy",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_payment_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_order_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_shipment_events",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "get_evidence_document",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "record_assessment",
+        "executed": true,
+        "error": null
+      },
+      {
+        "tool": "record_assessment",
+        "executed": false,
+        "error": "INVALID_ARGUMENTS"
+      },
+      {
+        "tool": "record_assessment",
+        "executed": false,
+        "error": "INVALID_ARGUMENTS"
+      },
+      {
+        "tool": "record_assessment",
+        "executed": false,
+        "error": "INVALID_ARGUMENTS"
+      },
+      {
+        "tool": "record_assessment",
+        "executed": false,
+        "error": "INVALID_ARGUMENTS"
+      }
+    ],
+    "input_tokens": 51422,
+    "output_tokens": 791,
+    "duration_ms": 20817
+  }
+]

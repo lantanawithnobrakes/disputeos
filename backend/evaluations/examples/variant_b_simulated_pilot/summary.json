@@ -1,0 +1,50 @@
+{
+  "note": "SIMULATED: a test adapter produced these runs. They are not LLM results and say nothing about accuracy, cost or speed.",
+  "operational": {
+    "runs": 12,
+    "execution_origin": {
+      "SIMULATED": 12
+    },
+    "decision_source": {
+      "VALIDATED_OUTPUT": 12
+    },
+    "decision_origin": {
+      "MODEL": 12
+    },
+    "runs_without_model_call": 0,
+    "validation_status": {
+      "PASSED": 12
+    },
+    "model_calls": 48,
+    "attempt_outcome": {
+      "COMPLETED": 48
+    },
+    "calls_with_reported_usage": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cache_read_tokens": null,
+    "reasoning_tokens": null
+  },
+  "budget": {
+    "max_tokens": 8000000,
+    "max_calls": 200,
+    "charged_tokens": 1695095,
+    "calls": 48,
+    "calls_charged_at_reservation": 48,
+    "calls_over_reservation": 0
+  },
+  "llm_performance": {
+    "eligible_runs": 0,
+    "excluded_simulated_runs": 12,
+    "metrics": null,
+    "note": "No real LLM run exists, so no performance figure can be reported."
+  },
+  "agent": {
+    "termination": {
+      "FINAL_ANSWER": 12
+    },
+    "tool_calls_requested": 117,
+    "tool_calls_executed": 117,
+    "tool_errors": {}
+  }
+}

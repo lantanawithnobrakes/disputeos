@@ -1,0 +1,17 @@
+{
+  "name": "variant-a-offline",
+  "dataset": "pilot",
+  "provider": "fake",
+  "max_experiment_tokens": 5000000,
+  "max_experiment_calls": 200,
+  "variant": {
+    "variant_id": "A",
+    "variant_version": "0.2.0",
+    "prompt_version": "0.3.1",
+    "max_attempts": 2,
+    "timeout_s": 120,
+    "retry_delay_s": 0,
+    "max_packet_chars": 60000,
+    "max_output_tokens": 16000
+  }
+}

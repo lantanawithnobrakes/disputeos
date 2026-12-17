@@ -1,0 +1,153 @@
+{
+  "indexVersion": "1",
+  "defaultReplay": "simulated",
+  "replays": [
+    {
+      "id": "simulated",
+      "title": "Scripted test runs",
+      "file": "replays/simulated.json",
+      "sha256": "c44314ced7457485a61392059ca01ab5c13c889a4d19fcbbe2e5edbc4e98f3a5",
+      "bytes": 174215,
+      "executionOrigin": "SIMULATED",
+      "runs": [
+        {
+          "runId": "RUN-741d2f44fc924d1a",
+          "caseId": "SUB-001",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-a05c93fcf8344a95",
+          "caseId": "SUB-101",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-3bd4a74ee0f14472",
+          "caseId": "PNR-308",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-5366d88b1cb84464",
+          "caseId": "DUP-118",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-8f72880ce30f43cc",
+          "caseId": "DUP-001",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-a3801a5d1f9943f5",
+          "caseId": "PNR-003",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-9ff246b0be35495c",
+          "caseId": "DUP-002",
+          "variant": "C"
+        },
+        {
+          "runId": "RUN-6e548650f4e843a6",
+          "caseId": "SUB-303",
+          "variant": "C"
+        }
+      ],
+      "removed": [
+        "runs[].run.raw_output",
+        "runs[].run.attempts[].request_id",
+        "model-written explanations of real runs"
+      ],
+      "sourceSha256": "d1674aa6f1602e1bbd80c6979f1dac1f0fc96ba314235a1296c1449d5718f24b"
+    },
+    {
+      "id": "real-qwen35-4b",
+      "title": "Qwen 3.5 4B on Google Colab, 16 Dec 2026",
+      "file": "replays/real-qwen35-4b.json",
+      "sha256": "d1a88a525820fa1dfc38c050058e9f9c0d3479e7d29f5383fc3fcf5c9905b04d",
+      "bytes": 46775,
+      "executionOrigin": "REAL_LLM",
+      "runs": [
+        {
+          "runId": "RUN-216ed91bbbee455f",
+          "caseId": "PNR-002",
+          "variant": "A"
+        },
+        {
+          "runId": "RUN-fc8c27d82c364230",
+          "caseId": "PNR-002",
+          "variant": "B"
+        },
+        {
+          "runId": "RUN-b18c4b17fd1a4d7a",
+          "caseId": "PNR-002",
+          "variant": "C"
+        }
+      ],
+      "removed": [
+        "runs[].run.raw_output",
+        "runs[].run.attempts[].request_id",
+        "model-written explanations of real runs"
+      ],
+      "sourceSha256": "5720ca51969eef27c6597e6b82a0231f9e2ab0b3187501f00e6928fea5c123d7"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "real-qwen35-4b",
+      "title": "Qwen 3.5 4B smoke test",
+      "file": "evaluations/real-qwen35-4b.json",
+      "sha256": "d879804c96a3c85ec02278c51e17511da2f1a1d291a076905ea21f9e2c066ef8",
+      "bytes": 30121,
+      "replayId": "real-qwen35-4b",
+      "executionOrigin": "REAL_LLM",
+      "removed": [
+        "cells[].expected_action",
+        "runs[].expected_actions",
+        "runs[].scores[].detail",
+        "runs[].trace",
+        "variants[].slices",
+        "comparisons[].cases",
+        "exploratory_semantic.submission_sha256",
+        "metadata.label_files, variants and model settings",
+        "runs[].scores, set_matches, statements, ledger, errors and actions",
+        "variants[].set_metrics and label-derived measures",
+        "comparisons[] result counts",
+        "exploratory_semantic: submission hashes and reference review counts",
+        "metadata.sources[].files identify the run records before reduction"
+      ],
+      "withheld": [
+        "raw_action_accuracy",
+        "required_evidence_cited",
+        "over_escalation",
+        "evidence_acquisition",
+        "required_tools_used"
+      ],
+      "sourceSha256": "0a90ca26ca53897a227322c734fb34770186dac689f714480809b80edb4fd33c"
+    },
+    {
+      "id": "simulated",
+      "title": "Scripted demonstrations",
+      "file": "evaluations/simulated.json",
+      "sha256": "2c6e3f7823cc45bccfe55a346421841b138dadcb715b55ad89dd0d7355cfcd2c",
+      "bytes": 10617,
+      "replayId": "simulated",
+      "executionOrigin": "SIMULATED",
+      "removed": [
+        "cells[].expected_action",
+        "runs[].expected_actions",
+        "runs[].scores[].detail",
+        "runs[].trace",
+        "variants[].slices",
+        "comparisons[].cases",
+        "exploratory_semantic.submission_sha256",
+        "metadata.label_files, variants and model settings",
+        "runs[].scores, set_matches, statements, ledger, errors and actions",
+        "variants[].set_metrics and label-derived measures",
+        "comparisons[] result counts",
+        "exploratory_semantic: submission hashes and reference review counts"
+      ],
+      "withheld": [],
+      "sourceSha256": "aed4fd44f874823d1ca49a0b60a57771497f1f89def9d02f558d46dfd183dc21"
+    }
+  ],
+  "scenarios": "scenarios.json"
+}

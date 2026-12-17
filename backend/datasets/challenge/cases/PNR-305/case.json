@@ -1,0 +1,138 @@
+{
+  "snapshot_at": "2026-04-17T11:30:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-305",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "Kayak has not come.",
+    "transaction_id": "TXN-3271A",
+    "disputed_amount_minor": 31500,
+    "currency": "EUR",
+    "opened_at": "2026-04-15T09:20:24Z",
+    "response_due_at": "2026-05-03T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "order_id": "ORD-3271",
+      "customer_token": "CUST-3271",
+      "item_summary": "1 x inflatable kayak",
+      "amount_minor": 31500,
+      "currency": "EUR",
+      "ordered_at": "2026-03-31T10:12:26Z",
+      "promised_delivery_by": "2026-04-07T23:59:59Z",
+      "delivery_address_token": "ADDR-V41",
+      "source_id": "EVD-3271-2"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "event_id": "PEV-3271-1",
+      "transaction_id": "TXN-3271A",
+      "order_id": "ORD-3271",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 31500,
+      "currency": "EUR",
+      "occurred_at": "2026-03-31T10:13:06Z",
+      "related_event_id": null,
+      "source_id": "EVD-3271-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "event_id": "PEV-3271-2",
+      "transaction_id": "TXN-3271A",
+      "order_id": "ORD-3271",
+      "event_type": "CAPTURE",
+      "amount_minor": 31500,
+      "currency": "EUR",
+      "occurred_at": "2026-03-31T10:13:12Z",
+      "related_event_id": "PEV-3271-1",
+      "source_id": "EVD-3271-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "event_id": "PEV-3271-3",
+      "transaction_id": "TXN-3271A",
+      "order_id": "ORD-3271",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 31500,
+      "currency": "EUR",
+      "occurred_at": "2026-04-02T02:10:00Z",
+      "related_event_id": "PEV-3271-2",
+      "source_id": "EVD-3271-1"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "event_id": "SEV-3271-1",
+      "shipment_id": "SHP-3271",
+      "order_id": "ORD-3271",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-04-01T08:20:11Z",
+      "address_token": "ADDR-V41",
+      "source_id": "EVD-3271-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "event_id": "SEV-3271-2",
+      "shipment_id": "SHP-3271",
+      "order_id": "ORD-3271",
+      "event_type": "IN_TRANSIT",
+      "occurred_at": "2026-04-02T22:50:18Z",
+      "address_token": null,
+      "source_id": "EVD-3271-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "evidence_id": "EVD-3271-1",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/01_payment_ledger.md",
+      "sha256": "7ae50c5d637a54b2312318020cc3a00acd0ab8b443e5adc40b32db5e95429df6",
+      "created_at": "2026-04-17T10:17:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "evidence_id": "EVD-3271-2",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/02_order_confirmation.md",
+      "sha256": "cb4af2ba2b94d453a098408de41e57ba069381ade8d03d1d4119751359f3babe",
+      "created_at": "2026-03-31T10:12:48Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "evidence_id": "EVD-3271-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/03_carrier_tracking.md",
+      "sha256": "5fdc1c67ea095b0223baa58d915f70344a7963ffb7fac50d33c7fdfb4c384d2e",
+      "created_at": "2026-04-17T05:44:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-305",
+      "evidence_id": "EVD-3271-4",
+      "document_type": "CARRIER_CORRESPONDENCE",
+      "title": "Carrier reply",
+      "locator": "documents/04_carrier_correspondence.md",
+      "sha256": "cf5243537b6d3737f342fc92e1da7525f075739394d1062c20f3c1e799cf726b",
+      "created_at": "2026-04-13T10:00:25Z"
+    }
+  ]
+}

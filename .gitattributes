@@ -1,0 +1,3 @@
+# Data files are sha256-checked, so line endings must never be converted.
+* text=auto eol=lf
+*.png binary

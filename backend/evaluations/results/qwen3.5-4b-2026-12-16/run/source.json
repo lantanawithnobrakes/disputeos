@@ -1,0 +1,7 @@
+{
+  "archive": "DisputeOS_Colab_Results_20261216T180823Z.zip",
+  "archive_sha256": "efb5017b4fa99270088cdd484ebf9f5db7c2515d600863ae9439fed347ba12bf",
+  "archive_folder": "run-20261216T180723Z",
+  "platform": "Google Colab Free, Tesla T4, Ollama 0.40.22",
+  "note": "In this publication copy, raw model answers and model-written text were removed from runs.jsonl and traces.jsonl; the other files are unchanged copies from the archive. The archive also holds every request and raw answer; it is not published here."
+}

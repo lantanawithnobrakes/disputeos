@@ -1,0 +1,144 @@
+{
+  "snapshot_at": "2026-10-30T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-004",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "I cancelled this subscription in October but was still charged in October.",
+    "transaction_id": "TXN-6244H",
+    "disputed_amount_minor": 3400,
+    "currency": "USD",
+    "opened_at": "2026-10-28T09:45:00Z",
+    "response_due_at": "2026-11-13T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "PEV-6244-1",
+      "transaction_id": "TXN-6244H",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 3400,
+      "currency": "USD",
+      "occurred_at": "2026-10-10T07:00:00Z",
+      "related_event_id": null,
+      "source_id": "EVD-6244-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "PEV-6244-2",
+      "transaction_id": "TXN-6244H",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 3400,
+      "currency": "USD",
+      "occurred_at": "2026-10-10T07:00:03Z",
+      "related_event_id": "PEV-6244-1",
+      "source_id": "EVD-6244-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "PEV-6244-3",
+      "transaction_id": "TXN-6244H",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 3400,
+      "currency": "USD",
+      "occurred_at": "2026-10-11T02:00:00Z",
+      "related_event_id": "PEV-6244-2",
+      "source_id": "EVD-6244-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "BEV-6244-1",
+      "subscription_id": "SUB-6244",
+      "event_type": "STARTED",
+      "occurred_at": "2026-03-10T07:00:00Z",
+      "terms_version": "terms-2",
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-6244-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "BEV-6244-2",
+      "subscription_id": "SUB-6244",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-10-10T07:00:00Z",
+      "terms_version": null,
+      "transaction_id": "TXN-6244H",
+      "period_start": "2026-10-10T00:00:00Z",
+      "period_end": "2026-11-10T00:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-6244-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "event_id": "BEV-6244-3",
+      "subscription_id": "SUB-6244",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-10-19T12:44:10Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": "2026-11-10T00:00:00Z",
+      "source_id": "EVD-6244-1"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "evidence_id": "EVD-6244-1",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription history export",
+      "locator": "documents/subscription_history.md",
+      "sha256": "3ddbda2c0d37f3ffe259246301a0a96f443da01520afffc906c98b69a1e9bfeb",
+      "created_at": "2026-10-30T08:10:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "evidence_id": "EVD-6244-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "c21a9de7ef201f35b50d09eed590529d2e167e79fbbad97185305ef8dfed1612",
+      "created_at": "2026-10-30T08:15:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "evidence_id": "EVD-6244-3",
+      "document_type": "TERMS_OF_SERVICE",
+      "title": "Subscription terms",
+      "locator": "documents/terms.md",
+      "sha256": "80b65b3f88bef42258c3d30ee9a0c862bc087934458c1b6775e46e83c7681571",
+      "created_at": "2026-02-01T00:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-004",
+      "evidence_id": "EVD-6244-4",
+      "document_type": "USAGE_LOG",
+      "title": "Account activity log",
+      "locator": "documents/usage_log.md",
+      "sha256": "c7e09b16ac4367004cbe5b9c2f3f161cb0593e37ec632fb847e30216f643d5f7",
+      "created_at": "2026-10-29T12:00:00Z"
+    }
+  ]
+}

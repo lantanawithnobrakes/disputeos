@@ -1,0 +1,169 @@
+{
+  "snapshot_at": "2026-04-11T09:00:06Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-308",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "Heater did not come before I called the bank.",
+    "transaction_id": "TXN-9289A",
+    "disputed_amount_minor": 12900,
+    "currency": "EUR",
+    "opened_at": "2026-04-08T10:00:54Z",
+    "response_due_at": "2026-04-27T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "order_id": "ORD-9289",
+      "customer_token": "CUST-9289",
+      "item_summary": "1 x electric heater",
+      "amount_minor": 12900,
+      "currency": "EUR",
+      "ordered_at": "2026-03-30T10:12:06Z",
+      "promised_delivery_by": "2026-04-06T23:59:59Z",
+      "delivery_address_token": "ADDR-H29",
+      "source_id": "EVD-9289-2"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "PEV-9289-1",
+      "transaction_id": "TXN-9289A",
+      "order_id": "ORD-9289",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 12900,
+      "currency": "EUR",
+      "occurred_at": "2026-03-30T10:13:27Z",
+      "related_event_id": null,
+      "source_id": "EVD-9289-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "PEV-9289-2",
+      "transaction_id": "TXN-9289A",
+      "order_id": "ORD-9289",
+      "event_type": "CAPTURE",
+      "amount_minor": 12900,
+      "currency": "EUR",
+      "occurred_at": "2026-03-30T10:13:36Z",
+      "related_event_id": "PEV-9289-1",
+      "source_id": "EVD-9289-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "PEV-9289-3",
+      "transaction_id": "TXN-9289A",
+      "order_id": "ORD-9289",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 12900,
+      "currency": "EUR",
+      "occurred_at": "2026-04-01T02:25:00Z",
+      "related_event_id": "PEV-9289-2",
+      "source_id": "EVD-9289-1"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "SEV-9289-1",
+      "shipment_id": "SHP-9289",
+      "order_id": "ORD-9289",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-03-31T09:45:02Z",
+      "address_token": "ADDR-H29",
+      "source_id": "EVD-9289-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "SEV-9289-2",
+      "shipment_id": "SHP-9289",
+      "order_id": "ORD-9289",
+      "event_type": "IN_TRANSIT",
+      "occurred_at": "2026-04-02T20:55:21Z",
+      "address_token": null,
+      "source_id": "EVD-9289-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "event_id": "SEV-9289-3",
+      "shipment_id": "SHP-9289",
+      "order_id": "ORD-9289",
+      "event_type": "DELIVERED",
+      "occurred_at": "2026-04-07T23:50:20Z",
+      "address_token": "ADDR-H29",
+      "source_id": "EVD-9289-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-1",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/01_payment_ledger.md",
+      "sha256": "ac703402e42b6d889afd4371c3d83c4bcb0f695f4e0099f89ae1691dce9510c5",
+      "created_at": "2026-04-11T07:30:06Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-2",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/02_order_confirmation.md",
+      "sha256": "5e246925ef5071f7e31b9f161172e66b59897ee27adeee03663ff060274883dc",
+      "created_at": "2026-03-30T10:13:03Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/03_carrier_tracking.md",
+      "sha256": "05a41c9a8e33f5bb0be04e3d3c1c8bf868cc7e0d6b01696d7b17da6f83aedf46",
+      "created_at": "2026-04-11T07:11:06Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-4",
+      "document_type": "CARRIER_CORRESPONDENCE",
+      "title": "Carrier technical note",
+      "locator": "documents/04_carrier_correspondence.md",
+      "sha256": "bd3908fae983d44d577d18eee9008975f78685825ad1e5229f8db52a1969de73",
+      "created_at": "2026-04-10T14:00:29Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-5",
+      "document_type": "SUPPORT_TRANSCRIPT",
+      "title": "Support chat transcript",
+      "locator": "documents/05_support_transcript.md",
+      "sha256": "f18675ce95a7d8ca0d76e362c7a12eebaeacb1b318f994d51f32a0254273715b",
+      "created_at": "2026-04-10T10:15:38Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-308",
+      "evidence_id": "EVD-9289-6",
+      "document_type": "INTERNAL_NOTE",
+      "title": "Product question log",
+      "locator": "documents/06_internal_note.md",
+      "sha256": "bc450c8fb39f010a853d24709015613c1c87a9698551a01ae9e52ffad48a3395",
+      "created_at": "2026-03-24T02:20:54Z"
+    }
+  ]
+}

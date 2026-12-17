@@ -1,0 +1,154 @@
+{
+  "snapshot_at": "2026-05-19T13:30:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "SUB-303",
+    "category": "CANCELLED_SUBSCRIPTION",
+    "claim_text": "Membership fee taken after the end.",
+    "transaction_id": "TXN-9325A",
+    "disputed_amount_minor": 2750,
+    "currency": "EUR",
+    "opened_at": "2026-05-15T10:40:05Z",
+    "response_due_at": null,
+    "status": "NEW"
+  },
+  "orders": [],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "PEV-9325-1",
+      "transaction_id": "TXN-9325A",
+      "order_id": null,
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-05-08T06:00:19Z",
+      "related_event_id": null,
+      "source_id": "EVD-9325-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "PEV-9325-2",
+      "transaction_id": "TXN-9325A",
+      "order_id": null,
+      "event_type": "CAPTURE",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-05-08T06:00:22Z",
+      "related_event_id": "PEV-9325-1",
+      "source_id": "EVD-9325-1"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "PEV-9325-3",
+      "transaction_id": "TXN-9325A",
+      "order_id": null,
+      "event_type": "SETTLEMENT",
+      "amount_minor": 2750,
+      "currency": "EUR",
+      "occurred_at": "2026-05-10T02:15:00Z",
+      "related_event_id": "PEV-9325-2",
+      "source_id": "EVD-9325-1"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "BEV-9325-1",
+      "subscription_id": "SUB-9325",
+      "event_type": "STARTED",
+      "occurred_at": "2026-02-07T09:00:30Z",
+      "terms_version": "terms-5",
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": null,
+      "source_id": "EVD-9325-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "BEV-9325-2",
+      "subscription_id": "SUB-9325",
+      "event_type": "CANCELLATION_REQUESTED",
+      "occurred_at": "2026-04-18T12:00:02Z",
+      "terms_version": null,
+      "transaction_id": null,
+      "period_start": null,
+      "period_end": null,
+      "effective_at": "2026-04-28T00:00:00Z",
+      "source_id": "EVD-9325-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "event_id": "BEV-9325-3",
+      "subscription_id": "SUB-9325",
+      "event_type": "RENEWED",
+      "occurred_at": "2026-05-08T06:00:19Z",
+      "terms_version": null,
+      "transaction_id": "TXN-9325A",
+      "period_start": "2026-05-08T00:00:00Z",
+      "period_end": "2026-06-07T00:00:00Z",
+      "effective_at": null,
+      "source_id": "EVD-9325-2"
+    }
+  ],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "evidence_id": "EVD-9325-1",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Ledger extract",
+      "locator": "documents/01_payment_ledger.md",
+      "sha256": "e2b4676bb6dfdbf33b519a8de95936172b5424c84a53cc5ecd5f1f871b0150ca",
+      "created_at": "2026-05-19T11:45:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "evidence_id": "EVD-9325-2",
+      "document_type": "SUBSCRIPTION_HISTORY",
+      "title": "Subscription timeline",
+      "locator": "documents/02_subscription_history.md",
+      "sha256": "fc88c2c0b909097f512f0950f3e3fc9b32685e03a5f6462a63e75e4c05221687",
+      "created_at": "2026-05-19T11:44:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "evidence_id": "EVD-9325-3",
+      "document_type": "TERMS_OF_SERVICE",
+      "title": "Membership terms",
+      "locator": "documents/03_terms_of_service.md",
+      "sha256": "7c1ad6e7747b3108ed83569349407519a8bc14f72aabd1894350866324a52db0",
+      "created_at": "2025-12-25T00:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "evidence_id": "EVD-9325-4",
+      "document_type": "INTERNAL_NOTE",
+      "title": "Intake note",
+      "locator": "documents/04_internal_note.md",
+      "sha256": "6d4e5e48fb537c9361e33287c96efa5f6f3513b6da342e68633ac761f03a9cfe",
+      "created_at": "2026-05-15T11:00:01Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "SUB-303",
+      "evidence_id": "EVD-9325-5",
+      "document_type": "INTERNAL_NOTE",
+      "title": "Account profile note",
+      "locator": "documents/05_internal_note.md",
+      "sha256": "48cabdb60e3168c9e1f8c808b0a9a9efd0aa364bddc4d973f262bae626a26450",
+      "created_at": "2026-05-03T05:10:05Z"
+    }
+  ]
+}

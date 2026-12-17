@@ -1,0 +1,149 @@
+{
+  "snapshot_at": "2026-10-05T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "PNR-002",
+    "category": "PRODUCT_NOT_RECEIVED",
+    "claim_text": "The coffee grinder I ordered never arrived.",
+    "transaction_id": "TXN-4502A",
+    "disputed_amount_minor": 24950,
+    "currency": "EUR",
+    "opened_at": "2026-10-02T07:15:00Z",
+    "response_due_at": "2026-10-16T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "order_id": "ORD-4502",
+      "customer_token": "CUST-2119",
+      "item_summary": "1 x burr coffee grinder, black",
+      "amount_minor": 24950,
+      "currency": "EUR",
+      "ordered_at": "2026-09-14T17:05:10Z",
+      "promised_delivery_by": "2026-09-21T23:59:59Z",
+      "delivery_address_token": "ADDR-B14",
+      "source_id": "EVD-4502-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "PEV-4502-1",
+      "transaction_id": "TXN-4502A",
+      "order_id": "ORD-4502",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 24950,
+      "currency": "EUR",
+      "occurred_at": "2026-09-14T17:05:22Z",
+      "related_event_id": null,
+      "source_id": "EVD-4502-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "PEV-4502-2",
+      "transaction_id": "TXN-4502A",
+      "order_id": "ORD-4502",
+      "event_type": "CAPTURE",
+      "amount_minor": 24950,
+      "currency": "EUR",
+      "occurred_at": "2026-09-15T09:30:00Z",
+      "related_event_id": "PEV-4502-1",
+      "source_id": "EVD-4502-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "PEV-4502-3",
+      "transaction_id": "TXN-4502A",
+      "order_id": "ORD-4502",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 24950,
+      "currency": "EUR",
+      "occurred_at": "2026-09-16T02:12:00Z",
+      "related_event_id": "PEV-4502-2",
+      "source_id": "EVD-4502-2"
+    }
+  ],
+  "shipment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "SEV-4502-1",
+      "shipment_id": "SHP-4502",
+      "order_id": "ORD-4502",
+      "event_type": "LABEL_CREATED",
+      "occurred_at": "2026-09-15T09:10:00Z",
+      "address_token": "ADDR-B14",
+      "source_id": "EVD-4502-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "SEV-4502-2",
+      "shipment_id": "SHP-4502",
+      "order_id": "ORD-4502",
+      "event_type": "IN_TRANSIT",
+      "occurred_at": "2026-09-16T21:40:19Z",
+      "address_token": null,
+      "source_id": "EVD-4502-3"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "event_id": "SEV-4502-3",
+      "shipment_id": "SHP-4502",
+      "order_id": "ORD-4502",
+      "event_type": "DELIVERED",
+      "occurred_at": "2026-09-18T11:26:44Z",
+      "address_token": "ADDR-B14",
+      "source_id": "EVD-4502-3"
+    }
+  ],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "evidence_id": "EVD-4502-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "ff23872df2f14b7beeddfe30865d47ebae652922a5d4c00e182c54b6418078cc",
+      "created_at": "2026-09-14T17:06:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "evidence_id": "EVD-4502-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "726f55249d776afb4bce7fa37266f50e5e4d606a42f6193a8391faa0f3836e1d",
+      "created_at": "2026-10-05T08:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "evidence_id": "EVD-4502-3",
+      "document_type": "CARRIER_TRACKING",
+      "title": "Carrier tracking history",
+      "locator": "documents/carrier_tracking.md",
+      "sha256": "afe6121227a1e45ebfaeb3ca53eb179612a6daee6ae80e04c6c42036cca61c25",
+      "created_at": "2026-10-02T10:00:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "PNR-002",
+      "evidence_id": "EVD-4502-4",
+      "document_type": "SUPPORT_TRANSCRIPT",
+      "title": "Support chat transcript",
+      "locator": "documents/support_chat.md",
+      "sha256": "8fc923a66e106e90020eba970f5cdbba8bef9c7ec840943245a6a9349fd03fc8",
+      "created_at": "2026-09-19T12:20:00Z"
+    }
+  ]
+}

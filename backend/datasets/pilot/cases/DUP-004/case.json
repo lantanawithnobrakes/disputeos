@@ -1,0 +1,118 @@
+{
+  "snapshot_at": "2026-11-18T09:00:00Z",
+  "dispute": {
+    "tenant_id": "tenant_demo_shop",
+    "case_id": "DUP-004",
+    "category": "DUPLICATE_PAYMENT",
+    "claim_text": "My bank app shows 89.99 twice. I only bought one backpack.",
+    "transaction_id": "TXN-5460B",
+    "disputed_amount_minor": 8999,
+    "currency": "USD",
+    "opened_at": "2026-11-17T18:00:00Z",
+    "response_due_at": "2026-12-02T23:59:59Z",
+    "status": "NEW"
+  },
+  "orders": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "order_id": "ORD-5460",
+      "customer_token": "CUST-2718",
+      "item_summary": "1 x travel backpack 40 l",
+      "amount_minor": 8999,
+      "currency": "USD",
+      "ordered_at": "2026-11-14T21:08:40Z",
+      "promised_delivery_by": "2026-11-21T23:59:59Z",
+      "delivery_address_token": "ADDR-N47",
+      "source_id": "EVD-5460-1"
+    }
+  ],
+  "payment_events": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "event_id": "PEV-5460-1",
+      "transaction_id": "TXN-5460B",
+      "order_id": "ORD-5460",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 8999,
+      "currency": "USD",
+      "occurred_at": "2026-11-14T21:08:52Z",
+      "related_event_id": null,
+      "source_id": "EVD-5460-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "event_id": "PEV-5460-2",
+      "transaction_id": "TXN-5460A",
+      "order_id": "ORD-5460",
+      "event_type": "AUTHORIZATION",
+      "amount_minor": 8999,
+      "currency": "USD",
+      "occurred_at": "2026-11-14T21:09:30Z",
+      "related_event_id": null,
+      "source_id": "EVD-5460-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "event_id": "PEV-5460-3",
+      "transaction_id": "TXN-5460A",
+      "order_id": "ORD-5460",
+      "event_type": "CAPTURE",
+      "amount_minor": 8999,
+      "currency": "USD",
+      "occurred_at": "2026-11-14T21:09:33Z",
+      "related_event_id": "PEV-5460-2",
+      "source_id": "EVD-5460-2"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "event_id": "PEV-5460-4",
+      "transaction_id": "TXN-5460A",
+      "order_id": "ORD-5460",
+      "event_type": "SETTLEMENT",
+      "amount_minor": 8999,
+      "currency": "USD",
+      "occurred_at": "2026-11-16T02:00:00Z",
+      "related_event_id": "PEV-5460-3",
+      "source_id": "EVD-5460-2"
+    }
+  ],
+  "shipment_events": [],
+  "subscription_events": [],
+  "documents": [
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "evidence_id": "EVD-5460-1",
+      "document_type": "ORDER_CONFIRMATION",
+      "title": "Order confirmation",
+      "locator": "documents/order_confirmation.md",
+      "sha256": "8172aeb632630046bab75b729e5bf90d4be753a9f6423d07e650ea0df640cb8d",
+      "created_at": "2026-11-14T21:10:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "evidence_id": "EVD-5460-2",
+      "document_type": "PAYMENT_LEDGER",
+      "title": "Payment ledger export",
+      "locator": "documents/payment_ledger.md",
+      "sha256": "b91bfe842a34523bce6848a95df10f5b50403a4c8d8a84b82c108c37de34191e",
+      "created_at": "2026-11-18T08:30:00Z"
+    },
+    {
+      "tenant_id": "tenant_demo_shop",
+      "case_id": "DUP-004",
+      "evidence_id": "EVD-5460-3",
+      "document_type": "CUSTOMER_MESSAGE",
+      "title": "Customer message",
+      "locator": "documents/customer_message.md",
+      "sha256": "a8f547451bc5aed5d048f7c672f1df03d9447817d4596918991a9df59af469d6",
+      "created_at": "2026-11-17T18:05:00Z"
+    }
+  ]
+}

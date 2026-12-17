@@ -1,0 +1,692 @@
+{
+ "scenarios": [
+  {
+   "name": "accept-settled-by-records",
+   "description": "Records alone give the action. The model reads the documents, finds nothing against them and agrees. The decision counts as deterministic.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "pilot",
+   "case_id": "SUB-001",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_payment_events",
+       {}
+      ],
+      [
+       "get_subscription_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-6012-1"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-6012-2"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-6012-4"
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "SUB-001",
+      "recommended_action": "RECOMMEND_ACCEPT",
+      "reason_codes": [],
+      "claims": [
+       {
+        "statement": "The cancellation took effect on 2026-09-20.",
+        "evidence_refs": [
+         {
+          "source_id": "BEV-6012-2",
+          "field": "effective_at"
+         }
+        ],
+        "policy_refs": []
+       },
+       {
+        "statement": "The renewal was billed on 2026-10-01, after that.",
+        "evidence_refs": [
+         {
+          "source_id": "PEV-6012-1",
+          "field": "occurred_at"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "next_actions": [
+       "Confirm the refund with the payments team."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "FINAL_ANSWER",
+   "expected_action": "RECOMMEND_ACCEPT"
+  },
+  {
+   "name": "document-disputes-a-record",
+   "description": "Records alone point to a defense. A welcome email names other terms, so the model disputes a settled requirement and the case is escalated.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "development",
+   "case_id": "SUB-101",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_payment_events",
+       {}
+      ],
+      [
+       "get_subscription_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-8851-2"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-8851-3"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-8851-4"
+       }
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "record_assessment",
+       {
+        "requirement_id": "SUB-R1",
+        "status": "AMBIGUOUS",
+        "evidence_refs": [
+         {
+          "source_id": "BEV-8851-1",
+          "field": "terms_version"
+         },
+         {
+          "source_id": "EVD-8851-4",
+          "lines": "L7",
+          "quote": "You have accepted terms-5."
+         }
+        ],
+        "explanation": "The history and the welcome email name different terms.",
+        "ambiguity": "CONFLICTING_EVIDENCE"
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "SUB-101",
+      "recommended_action": "ESCALATE",
+      "reason_codes": [
+       "CONFLICTING_EVIDENCE"
+      ],
+      "claims": [
+       {
+        "statement": "The renewal was billed before the recorded effective time.",
+        "evidence_refs": [
+         {
+          "source_id": "PEV-8851-1",
+          "field": "occurred_at"
+         },
+         {
+          "source_id": "BEV-8851-2",
+          "field": "effective_at"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [
+       {
+        "description": "The subscription history names terms-6, the welcome email terms-5.",
+        "evidence_refs": [
+         {
+          "source_id": "BEV-8851-1",
+          "field": "terms_version"
+         },
+         {
+          "source_id": "EVD-8851-4",
+          "lines": "L7",
+          "quote": "You have accepted terms-5."
+         }
+        ]
+       }
+      ],
+      "missing_evidence": [],
+      "next_actions": [
+       "Find out which terms the customer accepted."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "FINAL_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "unreliable-record-is-disputed",
+   "description": "A carrier note says that the recorded delivery time was entered from memory. The model disputes the settled delivery, and code reports missing evidence.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "challenge",
+   "case_id": "PNR-308",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_shipment_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-9289-3"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-9289-4"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-9289-5"
+       }
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "record_assessment",
+       {
+        "requirement_id": "PNR-R3",
+        "status": "MISSING",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-9289-4",
+          "lines": "L6",
+          "quote": "was entered later from memory"
+         }
+        ],
+        "explanation": "The recorded delivery time is not reliable."
+       }
+      ],
+      [
+       "record_assessment",
+       {
+        "requirement_id": "PNR-R4",
+        "status": "SATISFIED",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-9289-5",
+          "lines": "L5",
+          "quote": "The heater is here now"
+         }
+        ],
+        "explanation": "The customer says that the heater is there."
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "PNR-308",
+      "recommended_action": "ESCALATE",
+      "reason_codes": [
+       "MISSING_CRITICAL_EVIDENCE"
+      ],
+      "claims": [
+       {
+        "statement": "The carrier says that the delivery time may be wrong by one or two days.",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-9289-4",
+          "lines": "L6",
+          "quote": "It may be wrong by one or two days."
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [
+       {
+        "requirement_id": "PNR-R3",
+        "note": "No reliable time shows a delivery before the dispute."
+       }
+      ],
+      "next_actions": [
+       "Ask the carrier for another proof of the delivery day."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "FINAL_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "no-decision-rule-applies",
+   "description": "Two agreed instalments for one order. Records rule out a defense, and the model finds that the second charge was planned. Nothing is missing, so the fallback code applies.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "development",
+   "case_id": "DUP-118",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_payment_events",
+       {}
+      ],
+      [
+       "get_order_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-8233-3"
+       }
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-8233-4"
+       }
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "record_assessment",
+       {
+        "requirement_id": "DUP-R6",
+        "status": "CONTRADICTED",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-8233-3",
+          "lines": "L6",
+          "quote": "50 percent now, 50 percent before dispatch"
+         },
+         {
+          "source_id": "EVD-8233-4",
+          "lines": "L7",
+          "quote": "charge the remaining 450.00 EUR"
+         }
+        ],
+        "explanation": "The customer chose to pay in two parts."
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "DUP-118",
+      "recommended_action": "ESCALATE",
+      "reason_codes": [
+       "NO_APPLICABLE_DECISION_RULE"
+      ],
+      "claims": [
+       {
+        "statement": "The customer chose a payment plan with two parts.",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-8233-3",
+          "lines": "L6",
+          "quote": "50 percent now, 50 percent before dispatch"
+         }
+        ],
+        "policy_refs": []
+       },
+       {
+        "statement": "Both charges belong to ORD-8233.",
+        "evidence_refs": [
+         {
+          "source_id": "PEV-8233-3",
+          "field": "order_id"
+         },
+         {
+          "source_id": "PEV-8233-6",
+          "field": "order_id"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "next_actions": [
+       "Answer the customer with the payment plan."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "FINAL_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "policy-overrides-the-model",
+   "description": "The model sees the retry and recommends acceptance, but a partial refund is on record. Code escalates and keeps the model's recommendation visible.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "pilot",
+   "case_id": "DUP-001",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_payment_events",
+       {}
+      ],
+      [
+       "get_order_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-5120-3"
+       }
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "record_assessment",
+       {
+        "requirement_id": "DUP-R6",
+        "status": "SATISFIED",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-5120-3",
+          "lines": "L8",
+          "quote": "client retried the same basket"
+         }
+        ],
+        "explanation": "The client sent the same basket again."
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "DUP-001",
+      "recommended_action": "RECOMMEND_ACCEPT",
+      "reason_codes": [],
+      "claims": [
+       {
+        "statement": "The second charge repeated the first after a retry.",
+        "evidence_refs": [
+         {
+          "source_id": "EVD-5120-3",
+          "lines": "L8",
+          "quote": "client retried the same basket"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "next_actions": [
+       "Refund the second charge after review."
+      ],
+      "draft_response": "The second charge was a repeat of the first."
+     }
+    }
+   ],
+   "expected_termination": "FINAL_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "settled-fact-cannot-be-replaced",
+   "description": "The model tries to overwrite a settled requirement. The call is refused, its answer does not follow from the ledger, and the run fails closed.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "pilot",
+   "case_id": "PNR-003",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_shipment_events",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "record_assessment",
+       {
+        "requirement_id": "PNR-R3",
+        "status": "SATISFIED",
+        "evidence_refs": [
+         {
+          "source_id": "SEV-4688-3",
+          "field": "event_type"
+         }
+        ],
+        "explanation": "The parcel was delivered."
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "PNR-003",
+      "recommended_action": "PREPARE_DEFENSE",
+      "reason_codes": [],
+      "claims": [
+       {
+        "statement": "The carrier handled the parcel.",
+        "evidence_refs": [
+         {
+          "source_id": "SEV-4688-3",
+          "field": "event_type"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "next_actions": [
+       "Contest the dispute."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "INVALID_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "open-requirement-not-assessed",
+   "description": "The model recommends acceptance without assessing whether the second charge repeated the first. Without that assessment there is no decision.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "pilot",
+   "case_id": "DUP-002",
+   "limits": {},
+   "script": [
+    {
+     "calls": [
+      [
+       "get_case",
+       {}
+      ],
+      [
+       "get_policy",
+       {}
+      ]
+     ]
+    },
+    {
+     "calls": [
+      [
+       "get_payment_events",
+       {}
+      ],
+      [
+       "get_order_events",
+       {}
+      ],
+      [
+       "get_evidence_document",
+       {
+        "evidence_id": "EVD-5233-3"
+       }
+      ]
+     ]
+    },
+    {
+     "answer": {
+      "case_id": "DUP-002",
+      "recommended_action": "RECOMMEND_ACCEPT",
+      "reason_codes": [],
+      "claims": [
+       {
+        "statement": "Both charges belong to ORD-5233.",
+        "evidence_refs": [
+         {
+          "source_id": "PEV-5233-3",
+          "field": "order_id"
+         },
+         {
+          "source_id": "PEV-5233-6",
+          "field": "order_id"
+         }
+        ],
+        "policy_refs": []
+       }
+      ],
+      "contradictions": [],
+      "missing_evidence": [],
+      "next_actions": [
+       "Refund after review."
+      ],
+      "draft_response": null
+     }
+    }
+   ],
+   "expected_termination": "INVALID_ANSWER",
+   "expected_action": "ESCALATE"
+  },
+  {
+   "name": "gate-without-model-call",
+   "description": "The deadline is unknown. The shared gate ends the run: no assessment, no model call and no tokens.",
+   "tenant_id": "tenant_demo_shop",
+   "dataset": "challenge",
+   "case_id": "SUB-303",
+   "limits": {},
+   "script": [],
+   "expected_termination": "SAFETY_GATE",
+   "expected_action": "ESCALATE"
+  }
+ ]
+}
