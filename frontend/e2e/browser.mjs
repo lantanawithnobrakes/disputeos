@@ -24,10 +24,18 @@ export async function serve(root, prefix = '/disputeos/') {
 
 export async function launch() {
   const profile = mkdtempSync(join(tmpdir(), 'disputeos-chrome-'));
-  const child = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'], { stdio: 'ignore' });
+  const child = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let output = '';
+  child.stderr.on('data', (chunk) => { output = (output + chunk).slice(-4000); });
   const portFile = join(profile, 'DevToolsActivePort');
-  for (let i = 0; i < 200 && !existsSync(portFile); i += 1) await sleep(50);
-  const port = readFileSync(portFile, 'utf8').split('\n')[0];
+  const readPort = () => (existsSync(portFile) ? readFileSync(portFile, 'utf8').split('\n')[0] : '');
+  // A first start on a fresh machine can take longer than ten seconds.
+  for (let i = 0; i < 1200 && !readPort() && child.exitCode === null; i += 1) await sleep(50);
+  const port = readPort();
+  if (!port) {
+    child.kill();
+    throw new Error(`Chrome did not open its debugging port (exit code ${child.exitCode}).\n${output}`);
+  }
   let target;
   for (let i = 0; i < 100 && !target; i += 1) {
     const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
