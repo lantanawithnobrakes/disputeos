@@ -211,13 +211,14 @@ More commands: [backend/README.md](backend/README.md).
 
 | | Tested | Intended, not tested |
 |---|---|---|
-| Python | 3.12 | 3.11 and newer (`requires-python`) |
+| Python | 3.11 and 3.12 | newer releases (`requires-python >=3.11`) |
 | Node.js | 22.12 | newer releases |
-| Operating system | macOS on Apple silicon | Linux (the workflows use it), Windows |
+| Operating system | macOS on Apple silicon; Linux on GitHub Actions | Windows |
 | Browser | Google Chrome 159 | Safari, Firefox |
 | Accessibility | Keyboard and layout checks in the browser tests | Screen readers |
 
-The GitHub Actions workflows in this repository had not been run when it was assembled.
+The [Tests workflow](.github/workflows/tests.yml) runs the backend tests, the data check, and the web interface's type check, unit,
+build and browser checks on GitHub Actions.
 
 ## Repository
 
